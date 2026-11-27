@@ -207,7 +207,41 @@ function initAdminPanel() {
   renderCommentsModeration('pending');
   renderConflictsModeration('pending');
   renderArticlesList();
+  renderStrategyChecklist();
   setupForms();
+  applyUrlHashRoute();
+  window.addEventListener('hashchange', applyUrlHashRoute);
+}
+
+function applyUrlHashRoute() {
+  const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+  if (!rawHash) return;
+
+  const strategySubtabs = ['pitch', 'incendios', 'canales', 'eventos', 'afiches', 'checklist'];
+
+  if (rawHash === 'estrategia' || rawHash === 'pane-estrategia') {
+    switchTab('estrategia', false);
+    return;
+  }
+
+  if (rawHash.startsWith('estrategia-') || rawHash.startsWith('subpane-')) {
+    const sub = rawHash.replace('estrategia-', '').replace('subpane-', '');
+    switchTab('estrategia', false);
+    if (strategySubtabs.includes(sub)) {
+      switchStrategySubtab(sub, false);
+    }
+    return;
+  }
+
+  if (strategySubtabs.includes(rawHash)) {
+    switchTab('estrategia', false);
+    switchStrategySubtab(rawHash, false);
+    return;
+  }
+
+  if (tabTitles[rawHash]) {
+    switchTab(rawHash, false);
+  }
 }
 
 // ==========================================================================
@@ -219,6 +253,7 @@ const tabTitles = {
   denuncias: 'Moderación de Denuncias del Mapa',
   articulos: 'Gestión de Artículos & Borradores',
   biblioteca: 'Biblioteca Documental & Medios',
+  estrategia: 'Estrategia Comunicacional 360° & Pitch: «Chile en Llamas»',
   ajustes: 'Ajustes Institucionales & Respaldo'
 };
 
@@ -239,7 +274,7 @@ function setupNavigation() {
   }
 }
 
-window.switchTab = function(tabId) {
+window.switchTab = function(tabId, updateHash = true) {
   // Actualizar botones de navegación
   document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -256,11 +291,16 @@ window.switchTab = function(tabId) {
     heading.innerText = tabTitles[tabId];
   }
 
+  if (updateHash) {
+    history.replaceState(null, '', `#${tabId}`);
+  }
+
   // Refrescar vistas pertinentes
   if (tabId === 'dashboard') renderDashboard();
   if (tabId === 'comentarios') renderCommentsModeration('pending');
   if (tabId === 'denuncias') renderConflictsModeration('pending');
   if (tabId === 'articulos') renderArticlesList();
+  if (tabId === 'estrategia') renderStrategyChecklist();
   updateKPIsAndBadges();
 };
 
@@ -899,3 +939,190 @@ function setupForms() {
     });
   }
 }
+
+// ==========================================================================
+// 11. ESTRATEGIA COMUNICACIONAL 360° & PITCH: LIBRO «CHILE EN LLAMAS»
+// ==========================================================================
+const defaultStrategyTasks = [
+  {
+    id: 'st-1',
+    phase: 'FASE 1 · PRELANZAMIENTO & EDICIÓN ABIERTA (NOV - 15 DIC 2026)',
+    title: 'Presentar el Pitch de la Estrategia Comunicacional 360° al Comité Editorial y autoras/es',
+    detail: 'Aprobar hoja de ruta, asignar responsables por comisión (Radios, UdeC, Talcahuano, Gráfica/Afiches, Autoridades) y calendario de vocerías.',
+    done: true
+  },
+  {
+    id: 'st-2',
+    phase: 'FASE 1 · PRELANZAMIENTO & EDICIÓN ABIERTA (NOV - 15 DIC 2026)',
+    title: 'Vitrina Web de Prelanzamiento activa en incendios.html e index.html',
+    detail: 'Sección con maqueta de portada, 6 módulos, 22 capítulos y convocatoria a los encuentros en UdeC y Talcahuano.',
+    done: true
+  },
+  {
+    id: 'st-3',
+    phase: 'FASE 1 · PRELANZAMIENTO & EDICIÓN ABIERTA (NOV - 15 DIC 2026)',
+    title: 'Publicar y difundir adelantos en modo "Borrador Abierto a Comentarios" en el Blog',
+    detail: 'Recoger retroalimentación de juntas de vecinos, APR y comunidades antes del cierre de correcciones del 15 de diciembre.',
+    done: false
+  },
+  {
+    id: 'st-4',
+    phase: 'FASE 1 · PRELANZAMIENTO & EDICIÓN ABIERTA (NOV - 15 DIC 2026)',
+    title: 'Grabar las 10 cápsulas radiales de 90 seg («Voces de Chile en Llamas») con los autores',
+    detail: 'Distribuir a Radio Kurruf, Radio JGM, Radio Ritoque, Radio Kambio, Resumen TV y emisoras rurales del centro-sur.',
+    done: false
+  },
+  {
+    id: 'st-5',
+    phase: 'FASE 1 · PRELANZAMIENTO & EDICIÓN ABIERTA (NOV - 15 DIC 2026)',
+    title: 'Realizar Webinar 01 Internacional (California + Colombia CENSAT + EPN + OLCA)',
+    detail: 'Lanzamiento digital internacional para calentar motores y extraer reels/clips para redes sociales.',
+    done: false
+  },
+  {
+    id: 'st-6',
+    phase: 'FASE 2 · LANZAMIENTOS PRESENCIALES BIOBÍO & AFICHES (DIC 2026 - ENE 2027)',
+    title: 'Imprimir y desplegar los 3 modelos de Afiches con Código QR Triple Acción',
+    detail: 'Pegado en terminales de buses rurales, sedes de APR, postas, campus UdeC y ferias libres de Concepción, Talcahuano, Santa Juana, Tomé e Itata.',
+    done: false
+  },
+  {
+    id: 'st-7',
+    phase: 'FASE 2 · LANZAMIENTOS PRESENCIALES BIOBÍO & AFICHES (DIC 2026 - ENE 2027)',
+    title: 'Ejecutar Encuentro Presencial 01 en Universidad de Concepción (UdeC)',
+    detail: 'Foro Académico-Ciudadano sobre ciencia del fuego, forzamiento climático, dioxinas, hidrología y ecología política + punto de prensa.',
+    done: false
+  },
+  {
+    id: 'st-8',
+    phase: 'FASE 2 · LANZAMIENTOS PRESENCIALES BIOBÍO & AFICHES (DIC 2026 - ENE 2027)',
+    title: 'Ejecutar Encuentro Presencial 02 en Talcahuano (Interfaz, Cerro Isla y Humedales)',
+    detail: 'Encuentro comunitario sobre Parque Ecológico Talcahuano, Tribunal Internacional por los Derechos de la Naturaleza en el Biobío y solastalgia.',
+    done: false
+  },
+  {
+    id: 'st-9',
+    phase: 'FASE 2 · LANZAMIENTOS PRESENCIALES BIOBÍO & AFICHES (DIC 2026 - ENE 2027)',
+    title: 'Activar gira de «Círculos del Fuego y el Agua» (Encuentros íntimos con autores en comunas)',
+    detail: 'Lecturas colectivas y mapeo de predios sin cortafuegos en sedes vecinales y APR de Santa Juana, Valle del Itata, Nahuelbuta y Maule.',
+    done: false
+  },
+  {
+    id: 'st-10',
+    phase: 'FASE 3 · INCIDENCIA EN AUTORIDADES & PROTOCOLO EMERGENCIA ESTIVAL (ENE - MAR 2027)',
+    title: 'Entregar el libro + Minuta Legislativa ("1.000 Metros de Vida") a Autoridades por Ley del Lobby',
+    detail: 'Alcaldías de comunas interfaz, GORE Biobío, CONAF/SENAPRED y Comisiones de Medio Ambiente y Agricultura del Congreso.',
+    done: false
+  },
+  {
+    id: 'st-11',
+    phase: 'FASE 3 · INCIDENCIA EN AUTORIDADES & PROTOCOLO EMERGENCIA ESTIVAL (ENE - MAR 2027)',
+    title: 'Mantener activo el Protocolo de Respuesta Rápida ante Alertas Rojas de Incendios',
+    detail: 'Duplas de vocería (1 científico/a + 1 territorial) en matinales radiales, guía de protección ante humo/dioxinas y campaña por la No Replantación en zonas quemadas.',
+    done: false
+  }
+];
+
+function getStrategyChecklist() {
+  const saved = localStorage.getItem('rf_strategy_checklist');
+  if (saved) {
+    try { return JSON.parse(saved); } catch (e) { console.error(e); }
+  }
+  return defaultStrategyTasks;
+}
+
+function saveStrategyChecklist(list) {
+  localStorage.setItem('rf_strategy_checklist', JSON.stringify(list));
+}
+
+window.switchStrategySubtab = function(subtabId, updateHash = true) {
+  document.querySelectorAll('.strategy-subtab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.subtab === subtabId);
+  });
+  document.querySelectorAll('.strategy-subpane').forEach(pane => {
+    pane.classList.toggle('active', pane.id === `subpane-${subtabId}`);
+  });
+  if (updateHash) {
+    history.replaceState(null, '', `#estrategia-${subtabId}`);
+  }
+};
+
+window.copyStrategyText = function(elementId) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const text = el.innerText.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    alert('✅ Texto copiado al portapapeles. Ya puedes pegarlo en WhatsApp, correo o documento de trabajo.');
+  }).catch(() => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    alert('✅ Texto copiado al portapapeles.');
+  });
+};
+
+window.toggleStrategyTask = function(taskId) {
+  const tasks = getStrategyChecklist();
+  const item = tasks.find(t => t.id === taskId);
+  if (item) {
+    item.done = !item.done;
+    saveStrategyChecklist(tasks);
+    renderStrategyChecklist();
+  }
+};
+
+window.resetStrategyChecklist = function() {
+  if (!confirm('¿Deseas reiniciar el estado del checklist operativo de la estrategia?')) return;
+  localStorage.removeItem('rf_strategy_checklist');
+  renderStrategyChecklist();
+};
+
+function renderStrategyChecklist() {
+  const tasks = getStrategyChecklist();
+  const total = tasks.length;
+  const doneCount = tasks.filter(t => t.done).length;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  // Actualizar barra y KPI
+  const pctHeader = document.getElementById('strategyHeaderPct');
+  if (pctHeader) pctHeader.innerText = `${pct}% (${doneCount}/${total})`;
+
+  const bar = document.getElementById('strategyProgressBar');
+  if (bar) bar.style.width = `${pct}%`;
+
+  const kpiStrat = document.getElementById('kpiStrategyProgress');
+  if (kpiStrat) kpiStrat.innerText = `${pct}%`;
+
+  const container = document.getElementById('strategyChecklistContainer');
+  if (!container) return;
+
+  // Agrupar por fase
+  const phases = [...new Set(tasks.map(t => t.phase))];
+  container.innerHTML = phases.map(phase => {
+    const phaseTasks = tasks.filter(t => t.phase === phase);
+    return `
+      <div style="margin-bottom:22px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--admin-accent-hover);font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--admin-card-border);">
+          🗓️ ${phase}
+        </div>
+        ${phaseTasks.map(t => `
+          <label class="checklist-item ${t.done ? 'completed' : ''}" onclick="toggleStrategyTask('${t.id}'); return false;">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="return false;">
+            <div>
+              <div class="checklist-text" style="font-weight:700;font-size:0.92rem;color:var(--admin-text);margin-bottom:3px;">
+                ${t.title}
+              </div>
+              <div style="font-size:0.82rem;color:var(--admin-text-muted);line-height:1.45;">
+                ${t.detail}
+              </div>
+            </div>
+          </label>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+

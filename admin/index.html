@@ -97,6 +97,13 @@
       </div>
     </button>
 
+    <button type="button" class="sidebar-nav-item" data-tab="estrategia">
+      <div class="sidebar-item-left">
+        <span>🔥</span> <span>Estrategia Libro</span>
+      </div>
+      <span class="badge-count" style="background:var(--admin-accent);color:#11261F;">360°</span>
+    </button>
+
     <button type="button" class="sidebar-nav-item" data-tab="ajustes">
       <div class="sidebar-item-left">
         <span>⚙️</span> <span>Ajustes & Respaldo</span>
@@ -164,6 +171,12 @@
           <span class="kpi-box-title">Documentos Técnicos</span>
           <span class="kpi-box-value" id="kpiTotalDocs">0</span>
           <small style="color:var(--admin-text-muted);font-size:0.75rem;">Informes en biblioteca</small>
+        </div>
+
+        <div class="kpi-box pending" onclick="switchTab('estrategia')" style="cursor:pointer;border-color:rgba(194,75,42,0.65);" title="Abrir Estrategia Comunicacional y Pitch del Libro">
+          <span class="kpi-box-title">Campaña «Chile en Llamas»</span>
+          <span class="kpi-box-value" id="kpiStrategyProgress">0%</span>
+          <small style="color:var(--admin-accent-hover);font-size:0.75rem;">Ver Pitch & Estrategia 360° →</small>
         </div>
       </div>
 
@@ -439,6 +452,534 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- VISTA 5.5: ESTRATEGIA COMUNICACIONAL & PITCH DEL LIBRO "CHILE EN LLAMAS" -->
+    <section class="admin-tab-pane" id="pane-estrategia">
+      <!-- Banner Superior de Comando -->
+      <div class="strategy-hero-banner">
+        <div style="max-width:68ch;">
+          <span class="mod-badge" style="background:rgba(194,75,42,0.25);color:#FFA8A8;border:1px solid rgba(255,168,168,0.3);margin-bottom:8px;display:inline-block;">
+            🔥 CENTRO DE OPERACIONES COMUNICACIONALES · LIBRO COLECTIVO (22 CAPÍTULOS · 6 MÓDULOS)
+          </span>
+          <h2 style="font-family:'Archivo',sans-serif;font-size:1.55rem;color:#FFF;margin-bottom:6px;">
+            Estrategia Comunicacional 360° & Pitch al Grupo: «Chile en Llamas»
+          </h2>
+          <p style="font-size:0.9rem;color:#C9D6CE;line-height:1.55;">
+            Hoja de ruta ejecutiva para articular el prelanzamiento web, el despliegue en radios, webinars internacionales, los encuentros presenciales en <strong>UdeC (Concepción)</strong> y <strong>Talcahuano</strong>, afiches con QR, entrega a autoridades y el protocolo de respuesta rápida cuando estallen incendios estivales.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:230px;">
+          <div style="background:rgba(0,0,0,0.35);padding:10px 14px;border-radius:8px;border:1px solid var(--admin-card-border);">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:6px;">
+              <span style="font-family:'IBM Plex Mono',monospace;color:var(--admin-text-muted);">AVANCE OPERATIVO</span>
+              <strong id="strategyHeaderPct" style="color:var(--admin-accent-hover);">0%</strong>
+            </div>
+            <div class="progress-bar-outer">
+              <div class="progress-bar-inner" id="strategyProgressBar"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-admin btn-admin-primary" style="flex:1;justify-content:center;font-size:0.8rem;" onclick="copyStrategyText('pitchCompleto')">
+              📋 Copiar Pitch
+            </button>
+            <a href="../incendios.html#libro-chile-en-llamas" target="_blank" class="btn-admin btn-admin-outline" style="font-size:0.8rem;">
+              Ver Vitrina ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-navegación interna de los 7 bloques estratégicos -->
+      <div class="strategy-subnav">
+        <button type="button" class="strategy-subtab-btn active" data-subtab="pitch" onclick="switchStrategySubtab('pitch')">
+          🎙️ 1. Pitch al Grupo (Reunión / WhatsApp)
+        </button>
+        <button type="button" class="strategy-subtab-btn" data-subtab="incendios" onclick="switchStrategySubtab('incendios')">
+          🚨 2. Enmarque & Protocolo Incendios
+        </button>
+        <button type="button" class="strategy-subtab-btn" data-subtab="canales" onclick="switchStrategySubtab('canales')">
+          📻 3. Balance Radios, Webinars & Online
+        </button>
+        <button type="button" class="strategy-subtab-btn" data-subtab="eventos" onclick="switchStrategySubtab('eventos')">
+          🏛️ 4. Eventos Biobío (UdeC / Thno) & Autores
+        </button>
+        <button type="button" class="strategy-subtab-btn" data-subtab="afiches" onclick="switchStrategySubtab('afiches')">
+          🪧 5. Afiches QR & Autoridades
+        </button>
+        <button type="button" class="strategy-subtab-btn" data-subtab="checklist" onclick="switchStrategySubtab('checklist')">
+          ✅ 6. Cronograma & Checklist Operativo
+        </button>
+      </div>
+
+      <!-- SUB-VISTA 1: PITCH PARA PRESENTAR LA ESTRATEGIA AL GRUPO -->
+      <div class="strategy-subpane active" id="subpane-pitch">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3>🎙️ Pitch de Presentación para la Asamblea / Comité Editorial y Autoras/es</h3>
+              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
+                Discurso estructurado (3 a 4 minutos) listo para presentar en reunión por Zoom/presencial, más versión corta para enviar al grupo de WhatsApp o correo de la Red.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-admin btn-admin-primary" onclick="copyStrategyText('pitchCompleto')">
+                📋 Copiar Pitch de Reunión (3 min)
+              </button>
+              <button type="button" class="btn-admin btn-admin-outline" onclick="copyStrategyText('pitchWhatsapp')">
+                💬 Copiar Resumen para WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="pitch-box" id="pitchCompleto">
+            <h4>
+              <span>🔥 GUION DE PITCH ORAL PARA EL GRUPO (3-4 MINUTOS)</span>
+              <span class="mod-badge mod-badge-approved">LISTO PARA EXPONER</span>
+            </h4>
+            <p>
+              <strong>1. El Punto de Inflexión (De manuscrito a herramienta viva):</strong><br>
+              «Compañeras, compañeros y autoras/es: con 22 capítulos distribuidos en 6 módulos —que van desde la física atmosférica del fuego, el carbono negro y las dioxinas, pasando por los relatos desgarradores del Biobío e Itata, la solastalgia, la concentración de la tierra del DL 701, los Derechos de la Naturaleza en Talcahuano, hasta los espejos de Colombia y California—, <em>"Chile en Llamas"</em> ya no es solo un libro. Si lo lanzamos como un libro académico tradicional que se presenta un día y se guarda en un estante, habremos desaprovechado nuestra mayor fuerza política en plena antesala del verano.»
+            </p>
+            <div class="pitch-quote">
+              «Nuestra propuesta es transformar el libro en una campaña permanente de defensa territorial, formación vecinal e incidencia legislativa en tres tiempos: Prelanzamiento Abierto, Golpe Bifocal en el Biobío y Protocolo de Respuesta Rápida cuando estallen los incendios.»
+            </div>
+            <p>
+              <strong>2. Cómo lograremos el balance sin desgastarnos (La Matriz de 6 Frentes):</strong><br>
+              • <strong>La Web como motor participativo (Ya activo):</strong> En vez de esperar pasivamente a que el libro salga de imprenta, ya subimos la vitrina de prelanzamiento en la web de la Red y abrimos borradores en el Blog para que juntas de vecinos, brigadistas y lectores comenten y aporten datos de sus cuencas antes del cierre editorial del 15 de diciembre.<br>
+              • <strong>Foco Biobío en dos espejos (Academia + Territorio):</strong> No haremos un lanzamiento único elitista. Haremos una tenaza en el Gran Concepción: el <strong>Encuentro 01 en la Universidad de Concepción (UdeC)</strong> para disputar la hegemonía científica y climática con datos duros ante estudiantes, investigadores y prensa regional; y el <strong>Encuentro 02 en Talcahuano</strong> junto a las organizaciones de base, conectando el Parque Ecológico, el Cerro Isla, los humedales, el Tribunal de Derechos de la Naturaleza y la autodefensa comunitaria.<br>
+              • <strong>Alianza Radial y Sonoridad Campesina:</strong> Sabemos que en las zonas rurales del Maule, Ñuble, Biobío y Wallmapu la radio manda. Convertiremos los relatos del Módulo II y III en cápsulas radiales de 90 segundos leídas por sus propios autores para rotar en Radio Kurruf, Radio JGM, Ritoque, Kambio, Resumen TV y radios locales de Santa Juana, Tomé, Itata y Arauco, combinadas con vocerías duales (1 científico/a + 1 vocero/a territorial) en matinales regionales como Radio Biobío.<br>
+              • <strong>Webinars Internacionales y Círculos de Lectura con Autores:</strong> Antes y después de los eventos presenciales, activaremos 3 webinars temáticos que conecten a nuestros autores internacionales (Gary Hughes desde California, Sergio Baffoni y CENSAT Colombia) con los territorios locales, seguidos de "Círculos del Fuego y el Agua": encuentros íntimos con autores en sedes de APR, bibliotecas municipales y escuelas rurales.<br>
+              • <strong>Afiches Callejeros con QR de Acción Directa:</strong> Pegaremos afiches en terminales de buses rurales, postas, ferias y campus donde el código QR no solo invite a leer el libro gratis, sino a <em>escuchar un capítulo camino a casa</em> y a <em>denunciar en el Mapa Interactivo los predios forestales sin cortafuegos</em>.<br>
+              • <strong>Emplazamiento a Autoridades con Minuta Legislativa:</strong> No iremos a sacarnos fotos protocolares. A cada alcalde de comuna interfaz, GORE Biobío, CONAF/SENAPRED y comisiones del Congreso le entregaremos el libro anexado a una Minuta Ejecutiva de 2 páginas exigiendo compromiso público con la ley de <strong>"1.000 Metros de Vida"</strong>, la Moratoria Forestal y la Responsabilidad Civil Objetiva.
+            </p>
+            <p style="margin-top:10px;">
+              <strong>3. El Enmarque ante la Emergencia («¿Qué haremos cuando haya incendios?»):</strong><br>
+              «Cuando este verano se declare la primera Alerta Roja, la industria forestal y el discurso oficial intentarán repetir que todo es culpa del cambio climático abstracto o de pirómanos aislados. Ese día nuestro libro entra en <strong>Modo Contingencia</strong>: sin instrumentalizar el dolor y poniendo primero la solidaridad y el refugio comunitario, nuestros 22 autores serán la fuente técnica y humana para explicar en prensa y redes por qué el monocultivo continuo convierte un foco en una tormenta de fuego a 12 km/h, cómo protegerse del humo tóxico y por qué debe prohibirse por ley replantar pino y eucalipto sobre las cenizas.»
+            </p>
+            <p style="margin-top:10px;color:var(--admin-accent-hover);font-weight:600;">
+              👉 Propuesta de acuerdo hoy: Aprobar esta hoja de ruta en 3 fases, distribuir las vocerías por módulo y activar desde hoy la difusión de los borradores abiertos y la producción de los encuentros en UdeC y Talcahuano.
+            </p>
+          </div>
+
+          <!-- Versión Corta para WhatsApp / Telegram -->
+          <div class="pitch-box" id="pitchWhatsapp" style="border-left-color:var(--admin-green);background:rgba(15,34,26,0.75);">
+            <h4>
+              <span>💬 MENSAJE LISTO PARA PEGAR EN EL WHATSAPP DEL GRUPO / COMITÉ</span>
+              <span class="mod-badge" style="background:rgba(56,161,105,0.2);color:#89F4B3;">FORMATO WHATSAPP</span>
+            </h4>
+            <p style="font-family:'IBM Plex Sans',sans-serif;white-space:pre-line;font-size:0.88rem;color:#E2ECE6;">🔥📖 *PROPUESTA DE ESTRATEGIA COMUNICACIONAL 360°: LIBRO «CHILE EN LLAMAS»*
+
+Compañeras y compañeros: ya dejamos implementada en la web de la Red la vitrina de prelanzamiento de *«Chile en Llamas»* (6 módulos, 22 capítulos) y armamos en el Panel Administrador nuestra propuesta de Estrategia Comunicacional General para que el libro sea una verdadera herramienta política este verano.
+
+Les resumo los *7 pilares del balance comunicacional* que proponemos activar:
+
+1️⃣ *Prelanzamiento Participativo en la Web (Nov-Dic):* Publicamos adelantos como borradores abiertos a comentarios vecinales en el Blog de la Red para sumar voces territoriales antes del cierre editorial (15 dic).
+2️⃣ *Doble Hito Presencial en Biobío:*
+   • *UdeC (Concepción):* Foro Académico-Ciudadano (evidencia científica, clima, dioxinas, hidrología, DL 701 y Nahuelbuta).
+   • *Talcahuano:* Encuentro Territorial Comunitario (interfaz urbano-forestal, Parque Ecológico Cerro Isla y humedales, Tribunal Derechos de la Naturaleza y solastalgia).
+3️⃣ *Ofensiva Radial (Comunitaria + Regional):* Cápsulas de 90 seg grabadas por lxs propixs autorxs para Radio Kurruf, JGM, Ritoque, Kambio, Resumen TV y radios rurales, más duplas de vocería (1 científico/a + 1 dirigenta/e territorial) para matinales como Radio Biobío.
+4️⃣ *Webinars con Autores Internacionales + Círculos de Lectura:* 3 foros online conectando Colombia (CENSAT), California (Gary Hughes) y EPN (Sergio Baffoni) con nuestras cuencas, y encuentros íntimos con autores en sedes de APR y comunas.
+5️⃣ *Afiches Callejeros con QR Triple Acción:* Para terminales rurales, postas, campus y ferias. El QR lleva a: leer/descargar el libro, escuchar los relatos en audio y denunciar predios sin cortafuegos en el Mapa de Conflictos.
+6️⃣ *Incidencia y Entrega a Autoridades:* Entrega física del libro + Minuta Legislativa ("1.000 Metros de Vida" y Responsabilidad Civil) a alcaldías de comunas interfaz, GORE Biobío, CONAF/SENAPRED y Congreso, exigiendo pronunciamiento público.
+7️⃣ *Protocolo "¿Qué pasa cuando estallen incendios?":* Kit de respuesta rápida para desmontar el mito del "accidente climático", priorizar el cuidado comunitario y posicionar a nuestrxs autorxs como fuente experta sobre carga combustible, humo tóxico y moratoria a la replantación en zonas quemadas.
+
+¿Les parece que revisemos y asignemos comisiones por cada uno de estos puntos en nuestra próxima reunión?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 2: ENMARQUE NARRATIVO & PROTOCOLO CUANDO HAYAN INCENDIOS -->
+      <div class="strategy-subpane" id="subpane-incendios">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3>🚨 Enmarque Narrativo y Protocolo de Contingencia («¿Qué pasará cuando hayan incendios?»)</h3>
+              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
+                Cómo instalar el marco político-científico del libro sin caer en oportunismo frente a la tragedia y disputando el sentido común en tiempo real.
+              </p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="copyStrategyText('protocoloIncendiosBox')">
+              📋 Copiar Protocolo de Emergencia
+            </button>
+          </div>
+
+          <div id="protocoloIncendiosBox">
+            <!-- Tabla de Cambio de Enmarque (Framing) -->
+            <h4 style="color:var(--admin-accent-hover);margin-bottom:12px;font-size:1rem;">1. Matriz de Disputa de Sentido Común (De la Narrativa Forestal al Marco «Chile en Llamas»)</h4>
+            <div class="strategy-table-wrap" style="margin-bottom:24px;">
+              <table class="strategy-table">
+                <thead>
+                  <tr>
+                    <th>Narrativa Oficial / Gremio Forestal (CORMA)</th>
+                    <th>Contra-Enmarque de «Chile en Llamas» (RESUMOF)</th>
+                    <th>Capítulos y Evidencia de Respaldo en el Libro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><em>"Los megaincendios se deben exclusivamente al cambio climático (30-30-30) y a hechos aislados de intencionalidad."</em></td>
+                    <td><strong>"El clima pone la chispa, pero el ordenamiento territorial pone la bomba:"</strong> Un foco se vuelve tormenta de fuego incontrolable (12 km/h) porque hay millones de hectáreas continuas de pino y eucalipto resinoso a 1.400 árboles/ha pegadas a los pueblos.</td>
+                    <td>• <strong>D. Santander</strong> (Clima, COV y balance radiativo)<br>• <strong>C. Donoso</strong> (Ecología forestal e inflamabilidad)<br>• <strong>R. Araneda</strong> (Concentrar la tierra es concentrar el fuego)</td>
+                  </tr>
+                  <tr>
+                    <td><em>"Las empresas cumplen con hacer cortafuegos de 15 a 30 metros y combaten el fuego con aviones."</em></td>
+                    <td><strong>"Cortafuegos de papel frente a pavesas de 800 metros:"</strong> Con viento puelche, los conos ardientes de pino saltan hasta 800 m. La única defensa real es un cinturón vivo de <strong>1.000 Metros de Vida</strong> con agricultura campesina y bosque nativo húmedo.</td>
+                    <td>• <strong>R. Trincado & M. Reyes</strong> (Prevención silvícola)<br>• <strong>P. Fernández</strong> (Interfaz urbano-forestal en Talcahuano)<br>• <strong>J. Félez</strong> (Des-ordenación en Nahuelbuta)</td>
+                  </tr>
+                  <tr>
+                    <td><em>"Las plantaciones forestales son bosques que capturan carbono y ayudan a mitigar la crisis climática."</em></td>
+                    <td><strong>"Carbono negro, dioxinas y desecación:"</strong> Al quemarse, las plantaciones inyectan carbono negro que derrite glaciares andinos, liberan dioxinas cancerígenas sobre poblaciones rurales y dejan suelos hidrofóbicos que destruyen las cuencas de APR.</td>
+                    <td>• <strong>D. Santander</strong> (Carbono negro, dioxinas e hidrofobicidad)<br>• <strong>J. Rodríguez</strong> (Cielo negro y ocaso contaminado)<br>• <strong>I. Vega</strong> (Agua por fuego en Valle del Itata)</td>
+                  </tr>
+                  <tr>
+                    <td><em>"Hay que apoyar la reconstrucción y volver a producir rápidamente en las zonas afectadas."</em></td>
+                    <td><strong>"Restauración y Derechos de la Naturaleza, no replantación del desastre:"</strong> Replantar pino/eucalipto sobre cenizas perpetúa el trauma (solastalgia) y garantiza el próximo megaincendio. Exigimos moratoria, reparación y responsabilidad civil objetiva.</td>
+                    <td>• <strong>V. González & M. González-Hidalgo</strong> (Solastalgia)<br>• <strong>Y. Figueroa & M. C. Huerta</strong> (Tribunal DD.NN. Biobío)<br>• <strong>L. Cuenca (OLCA)</strong> (Memoria y restauración)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Las 3 Fases de Acción ante Incendios -->
+            <h4 style="color:var(--admin-accent-hover);margin-bottom:12px;font-size:1rem;">2. Protocolo Operativo en 3 Fases frente a la Temporada de Incendios</h4>
+            <div class="strategy-grid-3">
+              <div class="fire-protocol-card phase-before">
+                <span class="mod-badge mod-badge-pending" style="align-self:flex-start;">FASE A · ANTES DEL FUEGO (OLA DE CALOR / ALERTA TEMPRANA)</span>
+                <h4 style="color:#FFF;font-size:1.05rem;">Prevención Vecinal y Auditoría Ciudadana</h4>
+                <p style="font-size:0.86rem;color:#C9D6CE;line-height:1.5;">
+                  <strong>Tono:</strong> Alerta preventiva, pedagógico y organizativo.<br>
+                  <strong>Acciones con el Libro:</strong>
+                </p>
+                <ul style="font-size:0.84rem;color:#D8E2DC;padding-left:18px;line-height:1.55;">
+                  <li>Liberar infografías del <strong>Módulo I</strong> (Trincado, Reyes, Donoso, Santander) sobre cómo auditar fajas de seguridad vecinales.</li>
+                  <li>Llamado radial y en redes a subir fotos y coordenadas de plantaciones pegadas a viviendas en el <strong>Mapa de Conflictos de la web</strong>.</li>
+                  <li>Emplazar preventivamente a alcaldes con las denuncias recibidas antes de que ocurra la tragedia.</li>
+                </ul>
+              </div>
+
+              <div class="fire-protocol-card phase-during">
+                <span class="mod-badge" style="background:rgba(229,62,62,0.25);color:#FFA8A8;border:1px solid rgba(229,62,62,0.4);align-self:flex-start;">FASE B · DURANTE EL INCENDIO (ALERTA ROJA EN CURSO)</span>
+                <h4 style="color:#FFF;font-size:1.05rem;">Cuidado Comunitario, Ciencia en Caliente y Cero Oportunismo</h4>
+                <p style="font-size:0.86rem;color:#FFD6D6;line-height:1.5;">
+                  <strong>Regla Ética Nº1:</strong> Jamás decir "se los dijimos" ni promocionar el libro comercialmente mientras hay familias evacuando. Primero la vida y el refugio.
+                </p>
+                <ul style="font-size:0.84rem;color:#F4E3E3;padding-left:18px;line-height:1.55;">
+                  <li><strong>Primeras 24h (Solidaridad y Salud):</strong> Difundir puntos de acopio, refugios (capítulo de Francisca Jara) y guía rápida de protección respiratoria ante humo y dioxinas (capítulos de Santander y Javiera Rodríguez).</li>
+                  <li><strong>Horas 24 a 72 (Vocería Científica de Emergencia):</strong> Enviar minuta de 1 página a periodistas explicando con mapas y datos del libro por qué el fuego corre por paños de monocultivo en esa comuna específica.</li>
+                  <li>Disponibilizar vocerías del Comité Editorial para radios nacionales e internacionales que buscan entender la causa estructural.</li>
+                </ul>
+              </div>
+
+              <div class="fire-protocol-card phase-after">
+                <span class="mod-badge mod-badge-approved" style="align-self:flex-start;">FASE C · POST-INCENDIO (CENIZAS, DUELO Y RECONSTRUCCIÓN)</span>
+                <h4 style="color:#FFF;font-size:1.05rem;">Justicia Territorial, Solastalgia y No Replantación</h4>
+                <p style="font-size:0.86rem;color:#C9D6CE;line-height:1.5;">
+                  <strong>Tono:</strong> Acompañamiento psicosocial, denuncia jurídica y propuesta legislativa firme.
+                </p>
+                <ul style="font-size:0.84rem;color:#D8E2DC;padding-left:18px;line-height:1.55;">
+                  <li>Circular los capítulos de <strong>Solastalgia y Salud Mental</strong> (M. González-Hidalgo, V. González, Becerra y Mattos) en talleres de apoyo comunitario.</li>
+                  <li>Activar el <strong>Asistente Jurídico de la web</strong> y el capítulo del <strong>Tribunal por los Derechos de la Naturaleza</strong> (M. C. Huerta, Y. Figueroa) para exigir investigación de responsabilidades civiles.</li>
+                  <li>Recolección masiva de firmas por la <strong>Moratoria a la replantación en suelos quemados</strong> y la ley de <strong>1.000 Metros de Vida</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 3: BALANCE DE CANALES (RADIOS, WEBINARS Y CAMPAÑA ONLINE) -->
+      <div class="strategy-subpane" id="subpane-canales">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3>📻 Matriz de Balance Multicanal: Radios, Webinars con Autores y Campaña Online</h3>
+              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
+                Articulación equilibrada para llegar simultáneamente al mundo rural sin internet estable, a la opinión pública regional/nacional y a las redes socioambientales globales.
+              </p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="copyStrategyText('canalesMatrixBox')">
+              📋 Copiar Plan de Medios & Webinars
+            </button>
+          </div>
+
+          <div id="canalesMatrixBox">
+            <div class="strategy-grid-2">
+              <!-- Estrategia Radial -->
+              <div style="background:rgba(0,0,0,0.25);border:1px solid var(--admin-card-border);border-radius:10px;padding:20px;">
+                <span class="mod-badge" style="background:rgba(221,161,54,0.18);color:var(--admin-accent-hover);margin-bottom:8px;display:inline-block;">
+                  📻 FRENTE 1 · ESTRATEGIA RADIAL (35% DEL ESFUERZO)
+                </span>
+                <h4 style="color:#FFF;font-size:1.1rem;margin-bottom:10px;">Alianza de Radios Comunitarias y Matinales Regionales</h4>
+                <p style="font-size:0.86rem;color:#C9D6CE;margin-bottom:12px;">
+                  La radio es el medio rey en las cuencas campesinas y durante cortes de luz en emergencias. Aprovechamos el <strong>Sintonizador Radial</strong> ya integrado en la cabecera de nuestra web:
+                </p>
+                <ul style="font-size:0.85rem;color:#D8E2DC;padding-left:18px;line-height:1.6;">
+                  <li><strong>Serie de 10 Cápsulas Sonoras «Voces de Chile en Llamas» (90 segundos):</strong> Grabadas por los propios autores por nota de voz de alta calidad con cortina musical acústica.
+                    <br><em>Ejemplos:</em> Verónica González («Nos pasó el fuego»), Isaura Vega («Agua por fuego en Itata»), Daniel Santander («¿Qué respiramos cuando arde un monocultivo?»), Rodrigo Araneda («Concentrar la tierra es concentrar el fuego»).</li>
+                  <li><strong>Red de Emisoras Aliadas:</strong> Distribución libre a <strong>Radio Kurruf (Wallmapu)</strong>, <strong>Radio JGM</strong>, <strong>Radio Ritoque</strong>, <strong>Radio Kambio</strong>, <strong>Resumen TV</strong> y radios comunitarias de Santa Juana, Tomé, Florida, Coelemu, Quirihue, Arauco, Curanilahue, Purén y Lumaco.</li>
+                  <li><strong>Regla de la "Dupla Imbatible" en Radios Masivas (Radio Biobío, Cooperativa, UdeC, ADN):</strong> A cada entrevista matinal asisten siempre <strong>2 vocerías combinadas</strong>: 1 autor/a de ciencia/ecología política + 1 autor/a de relato territorial o Derechos de la Naturaleza. Así nadie puede descalificar al libro ni como "solo emocional" ni como "academicismo lejano".</li>
+                </ul>
+              </div>
+
+              <!-- Estrategia de Webinars con Autores -->
+              <div style="background:rgba(0,0,0,0.25);border:1px solid var(--admin-card-border);border-radius:10px;padding:20px;">
+                <span class="mod-badge" style="background:rgba(56,161,105,0.2);color:#89F4B3;margin-bottom:8px;display:inline-block;">
+                  💻 FRENTE 2 · CICLO DE 3 WEBINARS CON AUTORES (25% DEL ESFUERZO)
+                </span>
+                <h4 style="color:#FFF;font-size:1.1rem;margin-bottom:10px;">Diálogos Transnacionales y Temáticos (StreamYard / YouTube / Resumen TV)</h4>
+                <p style="font-size:0.86rem;color:#C9D6CE;margin-bottom:12px;">
+                  Cada webinar reúne autores de distintos módulos para no repetir el mismo público y generar clips cortos para Instagram/TikTok/YouTube:
+                </p>
+                <ul style="font-size:0.85rem;color:#D8E2DC;padding-left:18px;line-height:1.6;">
+                  <li><strong>Webinar 01 (Prelanzamiento): «De California a Colombia y el Biobío: El Patrón Global de las Plantaciones Inflamables»</strong>
+                    <br><em>Panel:</em> Gary Hughes (BiofuelWatch), Daniela Mendoza / Linda González (CENSAT Colombia), Sergio Baffoni (EPN) y Lucio Cuenca (OLCA).</li>
+                  <li><strong>Webinar 02 (Ciencia y Territorio): «La Física del Megaincendio: Clima, Hidrología, Dioxinas y Des-ordenación Territorial»</strong>
+                    <br><em>Panel:</em> Daniel Santander, Claudio Donoso, Jorge Félez, Roberto Trincado / Matías Reyes y Rodrigo Araneda.</li>
+                  <li><strong>Webinar 03 (Cuidados y Justicia): «Solastalgia, Humo y Derechos de la Naturaleza: Sanar y Defender las Cuencas»</strong>
+                    <br><em>Panel:</em> Verónica González, Marién González-Hidalgo, Yanny Figueroa, María Cristina Huerta, Javiera Rodríguez e Isaura Vega.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Campaña Online y Embudo hacia la Web -->
+            <div style="background:rgba(0,0,0,0.25);border:1px solid var(--admin-card-border);border-radius:10px;padding:20px;">
+              <span class="mod-badge" style="background:rgba(79,140,158,0.25);color:#9EE6F8;margin-bottom:8px;display:inline-block;">
+                🌐 FRENTE 3 · CAMPAÑA ONLINE & EMBUDO DE ACCIÓN EN LA WEB (20% DEL ESFUERZO)
+              </span>
+              <h4 style="color:#FFF;font-size:1.1rem;margin-bottom:10px;">De las Redes Sociales a la Organización Territorial en resumof</h4>
+              <div class="strategy-grid-3" style="margin-bottom:0;margin-top:12px;">
+                <div style="background:rgba(255,255,255,0.03);padding:14px;border-radius:8px;border:1px solid var(--admin-card-border);">
+                  <strong style="color:var(--admin-accent-hover);display:block;margin-bottom:6px;">1. Campaña «Comenta el Borrador»</strong>
+                  <p style="font-size:0.83rem;color:#C9D6CE;line-height:1.5;">
+                    Cada semana destacamos 2 capítulos en modo borrador en <code>blog.html</code>. Se invita a asambleas y lectores a dejar comentarios que el Comité Editorial aprueba desde este mismo Panel Admin e incorpora antes de imprenta.
+                  </p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:14px;border-radius:8px;border:1px solid var(--admin-card-border);">
+                  <strong style="color:var(--admin-accent-hover);display:block;margin-bottom:6px;">2. Micro-Formatos «1 Capítulo = 1 Dato + 1 Relato»</strong>
+                  <p style="font-size:0.83rem;color:#C9D6CE;line-height:1.5;">
+                    22 carruseles gráficos y 22 Reels verticales (45 seg) donde cada autor/a responde a cámara: <em>"¿Cuál es la mentira más peligrosa sobre los incendios y qué propone mi capítulo en Chile en Llamas?"</em>
+                  </p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:14px;border-radius:8px;border:1px solid var(--admin-card-border);">
+                  <strong style="color:var(--admin-accent-hover);display:block;margin-bottom:6px;">3. Conversión a Acción Directa</strong>
+                  <p style="font-size:0.83rem;color:#C9D6CE;line-height:1.5;">
+                    Ningún post termina solo en "lee el libro". Todos cierran con triple enlace: 1) Descarga/Lee en Biblioteca, 2) Firma por los 1.000 Metros de Vida, 3) Reporta un predio riesgoso en el Mapa de Conflictos.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 4: EVENTOS PRESENCIALES BIOBÍO (UDEC & TALCAHUANO) Y ENCUENTROS CON AUTORES -->
+      <div class="strategy-subpane" id="subpane-eventos">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3>🏛️ Diseño de Eventos Presenciales en el Biobío (UdeC y Talcahuano) y Encuentros con Autores</h3>
+              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
+                Escaleta estratégica para los dos grandes hitos regionales y metodología de círculos territoriales replicables.
+              </p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="copyStrategyText('eventosBiobioBox')">
+              📋 Copiar Escaletas de Eventos
+            </button>
+          </div>
+
+          <div id="eventosBiobioBox">
+            <div class="strategy-grid-2">
+              <!-- HITO 1: UDEC CONCEPCIÓN -->
+              <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(221,161,54,0.4);border-radius:10px;padding:22px;">
+                <span class="mod-badge mod-badge-pending" style="margin-bottom:8px;display:inline-block;">
+                  HITO PRESENCIAL 01 · CONCEPCIÓN (UNIVERSIDAD DE CONCEPCIÓN - UDEC)
+                </span>
+                <h4 style="color:#FFF;font-size:1.2rem;margin-bottom:8px;">Foro Académico-Ciudadano: «Ciencia Crítica, Clima y Ecología Política del Megaincendio»</h4>
+                <p style="font-size:0.86rem;color:#C9D6CE;margin-bottom:12px;">
+                  <strong>Objetivo Estratégico:</strong> Disputar el corazón académico e intelectual de la capital regional donde históricamente han tenido influencia las facultades forestales tradicionales, presentando evidencia científica irrebatible.
+                </p>
+                <div style="background:rgba(255,255,255,0.03);padding:12px 14px;border-radius:8px;font-size:0.84rem;color:#D8E2DC;line-height:1.6;">
+                  <strong>• Ejes y Autores Protagonistas:</strong><br>
+                  - <em>Bloque Científico-Climático:</em> Daniel Santander (forzamiento radiativo, carbono negro, dioxinas e hidrofobicidad), Claudio Donoso (ecología forestal), Roberto Trincado y Matías Reyes.<br>
+                  - <em>Bloque Ecología Política y Ruralidad:</em> Rayén Rivera (historia crítica del monocultivo), Rodrigo Araneda (concentración de tierra), Jorge Félez (Nahuelbuta), Robinson Torres y Nicolás Suazo.<br>
+                  <strong>• Aliados Convocantes en Campus:</strong> Centros de estudiantes y FEC, sindicatos y académicos críticos de Geografía/Sociología/Ciencias Ambientales, AIFBN, Resumen TV.<br>
+                  <strong>• Dinámica de Cierre:</strong> Entrega simbólica de ejemplares a directores de departamento y punto de prensa en el Foro UdeC exigiendo el fin de los subsidios al monocultivo.
+                </div>
+              </div>
+
+              <!-- HITO 2: TALCAHUANO -->
+              <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(194,75,42,0.55);border-radius:10px;padding:22px;">
+                <span class="mod-badge" style="background:rgba(194,75,42,0.25);color:#FFA8A8;border:1px solid rgba(255,168,168,0.3);margin-bottom:8px;display:inline-block;">
+                  HITO PRESENCIAL 02 · TALCAHUANO (ENCUENTRO TERRITORIAL)
+                </span>
+                <h4 style="color:#FFF;font-size:1.2rem;margin-bottom:8px;">Encuentro Comunitario: «Interfaz Urbano-Forestal, Humedales, Solastalgia y Derechos de la Naturaleza»</h4>
+                <p style="font-size:0.86rem;color:#C9D6CE;margin-bottom:12px;">
+                  <strong>Objetivo Estratégico:</strong> Anclar el libro en la defensa viva del territorio costero e industrial del Biobío, articulando juntas de vecinos, defensores de humedales y cerros isla amenazados por la interfaz forestal e inmobiliaria.
+                </p>
+                <div style="background:rgba(255,255,255,0.03);padding:12px 14px;border-radius:8px;font-size:0.84rem;color:#D8E2DC;line-height:1.6;">
+                  <strong>• Ejes y Autores Protagonistas:</strong><br>
+                  - <em>Defensa Local en Talcahuano:</em> Pedro Fernández (Parque Ecológico en Talcahuano, interfaz urbano-forestal del Cerro Isla y sus humedales).<br>
+                  - <em>Derechos de la Naturaleza y Cuidados:</em> Yanny Figueroa, María Cristina Huerta (Tribunal Internacional DD.NN. en el Biobío), Bárbara Jerez.<br>
+                  - <em>Memoria, Humo y Solastalgia:</em> Verónica González, Francisca Jara, Isaura Vega, Javiera Rodríguez, Valeria Becerra y Felipe Mattos.<br>
+                  <strong>• Formato Vivo:</strong> Caminata/reconocimiento previo o exposición cartográfica del Cerro Isla y humedales + Asamblea abierta con micrófono territorial + Feria de semillas nativas y afiches.
+                </div>
+              </div>
+            </div>
+
+            <!-- Formato Encuentros Íntimos con Autores -->
+            <div style="background:rgba(0,0,0,0.25);border:1px solid var(--admin-card-border);border-radius:10px;padding:20px;">
+              <h4 style="color:var(--admin-accent-hover);font-size:1.05rem;margin-bottom:8px;">
+                🕯️ Formato Replicable: «Círculos del Fuego y el Agua» (Encuentros Íntimos con Autoras/es en Comunas)
+              </h4>
+              <p style="font-size:0.86rem;color:#D8E2DC;line-height:1.6;">
+                Para que el libro llegue a comunas como <strong>Santa Juana, Tomé, Florida, Coelemu, Ránquil, Curanilahue, Arauco, Contulmo, Purén o Constitución</strong> sin depender de grandes presupuestos:
+                <br>1. <strong>La Maleta Pedagógica del Libro:</strong> 1 o 2 autores del libro viajan a una sede de Junta de Vecinos, Comité de APR o Biblioteca Municipal llevando 5 ejemplares físicos donados, 20 afiches con QR y el mapa impreso de la comuna.
+                <br>2. <strong>Lectura Colectiva en Voz Alta (20 min):</strong> Se lee en conjunto uno de los relatos vivenciales del Módulo II («Nos pasó el fuego» o «Agua por fuego») para abrir la palabra y la memoria de los vecinos.
+                <br>3. <strong>Mapeo de Riesgo in situ (30 min):</strong> Los vecinos identifican en el Mapa de Conflictos de la web los paños forestales que amenazan sus casas o tomas de agua para generar una minuta de fiscalización municipal inmediata.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 5: AFICHES PARA INVITAR A LEER EL LIBRO & ENTREGA A AUTORIDADES -->
+      <div class="strategy-subpane" id="subpane-afiches">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3>🪧 Campaña de Afiches Territoriales (con QR) y Protocolo de Encuentro / Entrega a Autoridades</h3>
+              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
+                3 líneas gráficas de afiches listas para diseñar/imprimir y minuta formal de emplazamiento para alcaldías, GORE, CONAF y Congreso.
+              </p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" onclick="copyStrategyText('cartaAutoridadesBox')">
+              📋 Copiar Carta / Minuta para Autoridades
+            </button>
+          </div>
+
+          <!-- 3 Conceptos de Afiches -->
+          <h4 style="color:var(--admin-accent-hover);margin-bottom:12px;font-size:1rem;">1. Tres Modelos de Afiches Impresos y Digitales («Invitación a Leer y Defender el Territorio»)</h4>
+          <div class="strategy-grid-3">
+            <!-- Afiche 1 -->
+            <div class="poster-mockup-card">
+              <div>
+                <span class="mod-badge mod-badge-pending" style="margin-bottom:10px;display:inline-block;">AFICHE 01 · PARADEROS, TERMINALES RURALES Y SEDES APR</span>
+                <div class="poster-headline" style="color:#FFA8A8;">
+                  ¿A CUÁNTOS METROS DE TU CASA EMPIEZA EL PINO Y EL EUCALIPTO?
+                </div>
+                <p style="font-size:0.86rem;color:#E2ECE6;margin-top:10px;line-height:1.5;">
+                  <strong>Bajada visual:</strong> Con viento puelche, las pavesas ardientes vuelan <strong>800 metros</strong>. Un cortafuego de 15 metros no salva un pueblo: exigimos por ley <strong>1.000 Metros de Vida</strong>.
+                </p>
+                <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:8px;">
+                  <strong>Cuerpo:</strong> Lee y descarga gratis el libro colectivo <em>«Chile en Llamas»</em> (22 autores, relatos campesinos, ciencia y herramientas de autodefensa).
+                </p>
+              </div>
+              <div class="poster-qr-badge">
+                [CÓDIGO QR DINÁMICO 01]<br>
+                📲 Escanea para leer el libro gratis, escuchar los relatos en audio o denunciar un predio sin cortafuegos en tu comuna.
+              </div>
+            </div>
+
+            <!-- Afiche 2 -->
+            <div class="poster-mockup-card">
+              <div>
+                <span class="mod-badge" style="background:rgba(221,161,54,0.2);color:var(--admin-accent-hover);margin-bottom:10px;display:inline-block;">AFICHE 02 · CAMPUS UNIVERSITARIOS (UDEC), LICEOS Y BIBLIOTECAS</span>
+                <div class="poster-headline" style="color:var(--admin-accent-hover);">
+                  NO ES SEQUÍA NI AZAR: CONCENTRAR LA TIERRA ES PLANTAR EL FUEGO
+                </div>
+                <p style="font-size:0.86rem;color:#E2ECE6;margin-top:10px;line-height:1.5;">
+                  <strong>Bajada visual:</strong> El <strong>92,4%</strong> de lo quemado en los megaincendios de 2023 fueron monocultivos forestales. ¿Qué respiramos cuando arden? ¿Por qué secan los esteros y repelen el agua?
+                </p>
+                <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:8px;">
+                  <strong>Cuerpo:</strong> Descubre la evidencia científica y la ecología política en el libro colectivo <em>«Chile en Llamas»</em>. Participa en los lanzamientos en <strong>UdeC (Concepción)</strong> y <strong>Talcahuano</strong>.
+                </p>
+              </div>
+              <div class="poster-qr-badge">
+                [CÓDIGO QR DINÁMICO 02]<br>
+                📲 Escanea para descargar los 6 módulos científicos y sumarte a los foros en UdeC y Talcahuano.
+              </div>
+            </div>
+
+            <!-- Afiche 3 -->
+            <div class="poster-mockup-card">
+              <div>
+                <span class="mod-badge mod-badge-approved" style="margin-bottom:10px;display:inline-block;">AFICHE 03 · POSTAS, CENTROS CULTURALES Y FERIAS LIBRES</span>
+                <div class="poster-headline" style="color:#89F4B3;">
+                  «NOS PASÓ EL FUEGO, PERO LA COMUNIDAD FUE NUESTRO REFUGIO»
+                </div>
+                <p style="font-size:0.86rem;color:#E2ECE6;margin-top:10px;line-height:1.5;">
+                  <strong>Bajada visual:</strong> Memoria viva del Biobío, el Valle del Itata y Nahuelbuta. Crónicas de sobrevivientes, brigadistas, salud mental (solastalgia) y Derechos de la Naturaleza.
+                </p>
+                <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:8px;">
+                  <strong>Cuerpo:</strong> Un libro escrito desde los territorios para que nunca más normalicemos vivir rodeados de combustible.
+                </p>
+              </div>
+              <div class="poster-qr-badge">
+                [CÓDIGO QR DINÁMICO 03]<br>
+                🎧 ¿Sin tiempo para leer? Escanea y escucha los relatos en nuestro reproductor de Radio Comunitaria camino a casa.
+              </div>
+            </div>
+          </div>
+
+          <!-- Estrategia y Plantilla de Entrega a Autoridades -->
+          <div style="margin-top:24px;" id="cartaAutoridadesBox">
+            <h4 style="color:var(--admin-accent-hover);margin-bottom:10px;font-size:1rem;">
+              2. Protocolo de Encuentro con Autoridades y Entrega Estratégica del Libro («Entrega con Emplazamiento Público»)
+            </h4>
+            <p style="font-size:0.86rem;color:#C9D6CE;margin-bottom:14px;line-height:1.55;">
+              <strong>Táctica:</strong> Nunca enviar el libro por correo silencioso. Cada entrega se agenda por Ley del Lobby o en sesión pública de Concejo Municipal / Comisión Parlamentaria, llevando: (1) Ejemplar físico de <em>«Chile en Llamas»</em>, (2) <strong>Minuta Ejecutiva de 2 páginas</strong>, y (3) <strong>Reporte impreso del Mapa de Conflictos</strong> con los predios riesgosos de esa comuna o región.
+            </p>
+
+            <div class="pitch-box" style="border-left-color:var(--admin-terracota);">
+              <h4>
+                <span>📄 MINUTA / CARTA FORMAL DE ENTREGA A AUTORIDADES (PLANTILLA COPIABLE)</span>
+                <span class="mod-badge mod-badge-pending">LEY DEL LOBBY / OFICINA DE PARTES</span>
+              </h4>
+              <p style="font-size:0.86rem;white-space:pre-line;color:#E2ECE6;"><strong>MATERIA:</strong> Entrega oficial del libro colectivo «Chile en Llamas» y solicitud de audiencia/medidas urgentes de prevención de incendios de interfaz y ordenamiento territorial.
+<strong>DE:</strong> Comité Editorial y Mesa Coordinadora — Red por la Superación del Modelo Forestal (RESUMOF).
+<strong>PARA:</strong> [Alcalde/sa y Concejo Municipal / Gobernador/a Regional / Presidencia Comisión de Medio Ambiente o Agricultura / Dirección CONAF - SENAPRED].
+
+Junto con saludar, hacemos entrega oficial a su autoridad de la obra colectiva «CHILE EN LLAMAS: Relatos, evidencias y acciones comunitarias frente al modelo de monocultivos forestales» (2026), elaborada por 22 investigadoras/es, profesionales, brigadistas, sobrevivientes y organizaciones territoriales nacionales e internacionales.
+
+Esta publicación sistematiza evidencia científica, hidrológica, atmosférica, jurídica y psicosocial que demuestra que los megaincendios en el centro-sur de Chile no son eventos climáticos fortuitos, sino el resultado directo de la continuidad de combustible de monocultivos de pino y eucalipto colindantes con zonas habitadas y fuentes de Agua Potable Rural (APR).
+
+En virtud de las facultades preventivas y normativas de su institución ante la temporada estival, solicitamos formalmente:
+1. Revisar e incorporar los criterios técnicos del Módulo I, IV y V del libro en el Plan Comunal/Regional de Reducción del Riesgo de Desastres y en los instrumentos de planificación territorial (PRC / PRDU / PROT).
+2. Fiscalizar de manera inmediata los predios forestales sin faja cortafuego reglamentaria catastrados por las comunidades en nuestra plataforma cartográfica.
+3. Respaldar institucionalmente ante el Poder Legislativo la iniciativa ciudadana "1.000 Metros de Vida" (franja perimetral de amortiguación agroecológica y bosque nativo libre de plantaciones exóticas en torno a viviendas y postas/escuelas), la Moratoria Forestal y el principio de Responsabilidad Civil Objetiva ante daños por incendios.
+
+Solicitamos acuso de recibo y audiencia de trabajo con nuestro Comité Editorial y representantes territoriales.
+
+Atentamente,
+Comité Editorial «Chile en Llamas» (D. Santander · S. Ceballos · R. Rivera · Y. Figueroa)
+Red por la Superación del Modelo Forestal · superacionmodeloforestal@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 6: CRONOGRAMA & CHECKLIST OPERATIVO INTERACTIVO -->
+      <div class="strategy-subpane" id="subpane-checklist">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h3>✅ Cronograma Maestro por Fases y Checklist Operativo Persistente</h3>
+              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
+                Marca cada hito a medida que el equipo lo complete. El progreso se guarda automáticamente en el panel administrador.
+              </p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" onclick="resetStrategyChecklist()">
+              🔄 Reiniciar Checklist
+            </button>
+          </div>
+
+          <div id="strategyChecklistContainer">
+            <!-- Renderizado dinámicamente por js/admin.js -->
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- VISTA 6: AJUSTES & RESPALDO -->

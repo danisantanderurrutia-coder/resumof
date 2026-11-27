@@ -511,3 +511,259 @@ body {
     padding: 18px;
   }
 }
+
+/* ==========================================================================
+   MÓDULO ESTRATEGIA COMUNICACIONAL & PITCH: LIBRO CHILE EN LLAMAS
+   ========================================================================== */
+.strategy-hero-banner {
+  background: linear-gradient(135deg, #1E130F 0%, #13251F 55%, #2B1710 100%);
+  border: 1px solid rgba(221, 161, 54, 0.45);
+  border-left: 6px solid var(--admin-terracota);
+  border-radius: 12px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.strategy-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: rgba(7, 18, 14, 0.65);
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--admin-card-border);
+}
+
+.strategy-subtab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--admin-text-muted);
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.strategy-subtab-btn:hover {
+  background: rgba(244, 241, 234, 0.06);
+  color: var(--admin-text);
+}
+
+.strategy-subtab-btn.active {
+  background: rgba(221, 161, 54, 0.18);
+  border-color: rgba(221, 161, 54, 0.45);
+  color: var(--admin-accent-hover);
+}
+
+.strategy-subpane {
+  display: none;
+}
+
+.strategy-subpane.active {
+  display: block;
+  animation: fadeIn 0.22s ease;
+}
+
+.pitch-box {
+  background: rgba(7, 18, 14, 0.72);
+  border: 1px solid rgba(221, 161, 54, 0.32);
+  border-left: 4px solid var(--admin-accent);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  line-height: 1.68;
+  font-size: 0.94rem;
+  color: #EAE6DF;
+}
+
+.pitch-box h4 {
+  font-family: 'Archivo', sans-serif;
+  color: var(--admin-accent-hover);
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pitch-quote {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #FFF;
+  background: rgba(194, 75, 42, 0.16);
+  border-left: 3px solid var(--admin-terracota);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.strategy-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.strategy-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.strategy-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--admin-card-border);
+}
+
+.strategy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.strategy-table th {
+  background: rgba(7, 18, 14, 0.85);
+  color: var(--admin-accent-hover);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--admin-card-border);
+}
+
+.strategy-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.07);
+  color: #D7E2DC;
+  vertical-align: top;
+  line-height: 1.48;
+}
+
+.strategy-table tr:hover td {
+  background: rgba(244, 241, 234, 0.03);
+}
+
+.fire-protocol-card {
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid var(--admin-card-border);
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fire-protocol-card.phase-before {
+  border-top: 4px solid var(--admin-accent);
+}
+
+.fire-protocol-card.phase-during {
+  border-top: 4px solid var(--admin-red);
+  background: linear-gradient(180deg, rgba(229, 62, 62, 0.1) 0%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+.fire-protocol-card.phase-after {
+  border-top: 4px solid var(--admin-green);
+}
+
+.poster-mockup-card {
+  background: linear-gradient(160deg, #171210 0%, #0E1D17 100%);
+  border: 2px solid rgba(221, 161, 54, 0.4);
+  border-radius: 10px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+}
+
+.poster-headline {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  color: #FFF;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.poster-qr-badge {
+  background: rgba(221, 161, 54, 0.14);
+  border: 1px dashed var(--admin-accent);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--admin-accent-hover);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: rgba(244, 241, 234, 0.03);
+  border: 1px solid var(--admin-card-border);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.checklist-item:hover {
+  border-color: rgba(221, 161, 54, 0.4);
+}
+
+.checklist-item.completed {
+  background: rgba(56, 161, 105, 0.1);
+  border-color: rgba(56, 161, 105, 0.35);
+}
+
+.checklist-item.completed .checklist-text {
+  text-decoration: line-through;
+  color: var(--admin-text-muted);
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--admin-green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.progress-bar-outer {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--admin-card-border);
+}
+
+.progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--admin-terracota), var(--admin-accent), var(--admin-green));
+  width: 0%;
+  transition: width 0.3s ease;
+}
