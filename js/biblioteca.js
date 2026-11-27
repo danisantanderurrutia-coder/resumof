@@ -4,6 +4,23 @@
 
 const documentosData = [
   {
+    id: 'libro-chile-en-llamas',
+    titulo: '[PRELANZAMIENTO] Libro Colectivo: Chile en Llamas — Relatos, evidencias y acciones frente al modelo forestal',
+    tema: 'Incendios',
+    anio: '2026',
+    autor: 'Red por la Superación del Modelo Forestal (Comité Editorial: D. Santander, S. Ceballos, R. Rivera, Y. Figueroa · 22 autorías)',
+    paginas: '22 Capítulos · ~160 págs.',
+    img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80',
+    resumen: 'Obra colectiva en fase de prelanzamiento que articula 22 artículos en 6 módulos: dinámicas climáticas y ecológicas del fuego, relatos en terreno, solastalgia y salud mental, historia crítica y concentración de la tierra, Derechos de la Naturaleza y espejos internacionales. Incluye encuentros de presentación en la Universidad de Concepción (UdeC) y Talcahuano.',
+    puntosClave: [
+      'Módulo I (Ciencia y Clima): Forzamiento climático, carbono negro sobre glaciares, dioxinas/furanos, hidrofobicidad del suelo y ecología forestal (D. Santander, C. Donoso, R. Trincado y M. Reyes)',
+      'Módulos II y III (Relatos, Salud Mental y Ruralidad): Testimonios del Biobío e Itata, solastalgia y paisajes inflamables (V. González, M. González-Hidalgo, N. Salazar, I. Vega, F. Jara, R. Torres y N. Suazo, V. Becerra y F. Mattos, J. Rodríguez)',
+      'Módulos IV, V y VI (Ecología Política, Derechos de la Naturaleza y Mirada Global): Concentración de tierra, Nahuelbuta, Tribunal DD.NN. en el Biobío, Parque Ecológico en Talcahuano y conexiones con Colombia y California (R. Araneda, R. Rivera, J. Félez, L. Cuenca/OLCA, Y. Figueroa, M. C. Huerta, B. Jerez, P. Fernández, CENSAT, G. Hughes, S. Baffoni)',
+      'Hitos de Prelanzamiento en el Biobío: Foro Académico-Ciudadano en la Universidad de Concepción (UdeC) y Encuentro Territorial Comunitario en Talcahuano'
+    ],
+    prelaunchUrl: 'incendios.html#libro-chile-en-llamas'
+  },
+  {
     id: 'ley-moratoria',
     titulo: 'Propuesta de Ley de Moratoria Forestal y Restauración de Cuencas',
     tema: 'Leyes',
@@ -95,19 +112,31 @@ const documentosData = [
   }
 ];
 
-// Función para obtener documentos desde localStorage o datos base
+// Función para obtener documentos desde localStorage o datos base (sincronizando nuevos documentos base)
 function getDocumentos() {
   const local = localStorage.getItem('rf_documentos_data');
   if (local) {
     try {
       const parsed = JSON.parse(local);
       if (Array.isArray(parsed) && parsed.length > 0) {
+        let updated = false;
+        // Asegurar que nuevos documentos de código base (ej. prelanzamiento libro) se incorporen al inicio
+        for (let i = documentosData.length - 1; i >= 0; i--) {
+          const baseDoc = documentosData[i];
+          if (!parsed.some(d => d.id === baseDoc.id)) {
+            parsed.unshift(baseDoc);
+            updated = true;
+          }
+        }
         parsed.forEach(doc => {
           if (!doc.img) {
             const base = documentosData.find(d => d.id === doc.id);
             doc.img = base ? base.img : 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80';
           }
         });
+        if (updated) {
+          localStorage.setItem('rf_documentos_data', JSON.stringify(parsed));
+        }
         return parsed;
       }
     } catch (e) {
@@ -132,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bibContainer.innerHTML = list.map(doc => {
         const coverImg = doc.img || 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80';
         return `
-        <div class="bib-card">
+        <div class="bib-card" id="${doc.id}">
           <div class="bib-card-thumb">
             <img src="${coverImg}" alt="${doc.titulo}" loading="lazy">
             <span class="bib-theme-tag">${(doc.tema || 'GENERAL').toUpperCase()}</span>
@@ -176,6 +205,75 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('bibTopicSelect')?.addEventListener('change', filterDocs);
     document.getElementById('bibYearSelect')?.addEventListener('change', filterDocs);
   }
+
+  // Modal de Lectura de Documento Técnico
+  const docModal = document.getElementById('docReaderModal');
+  window.openDocModal = function(docId) {
+    const docs = getDocumentos();
+    const doc = docs.find(d => d.id === docId) || documentosData.find(d => d.id === docId);
+    if (!doc || !docModal) return;
+
+    const badgeEl = document.getElementById('docModalBadge');
+    const titleEl = document.getElementById('docModalTitle');
+    const metaEl = document.getElementById('docModalMeta');
+    const bodyEl = document.getElementById('docModalBody');
+    const dlBtn = document.getElementById('docModalDownloadBtn');
+
+    if (badgeEl) badgeEl.innerText = `${(doc.tema || 'DOCUMENTO').toUpperCase()} · ${doc.anio || '2026'}`;
+    if (titleEl) titleEl.innerText = doc.titulo;
+    if (metaEl) metaEl.innerText = `Autoría: ${doc.autor} · Extensión: ${doc.paginas || 'Documento Técnico'}`;
+
+    let bodyHtml = `<p style="margin-bottom:14px;"><strong>Resumen Ejecutivo:</strong> ${doc.resumen}</p>`;
+    if (doc.puntosClave && doc.puntosClave.length) {
+      bodyHtml += `<div style="margin-top:14px;background:#F7F5EE;padding:14px 18px;border-radius:6px;border-left:4px solid var(--terracota-viva);"><strong>Ejes y contenidos destacados:</strong><ul style="margin:10px 0 0 18px;list-style:disc;display:flex;flex-direction:column;gap:6px;">`;
+      doc.puntosClave.forEach(pt => { bodyHtml += `<li>${pt}</li>`; });
+      bodyHtml += `</ul></div>`;
+    }
+    if (doc.id === 'libro-chile-en-llamas') {
+      bodyHtml += `<div style="margin-top:14px;padding:12px 16px;background:#FFF9EB;border:1px solid #EBD5A0;border-radius:6px;font-size:0.88rem;color:#5C4309;"><strong>📖 Estado actual (Prelanzamiento):</strong> Los 22 capítulos se encuentran en revisión editorial final. Puedes explorar la arquitectura completa de los 6 módulos en el especial de Incendios o comentar los borradores abiertos en el Blog.</div>`;
+    }
+    if (bodyEl) bodyEl.innerHTML = bodyHtml;
+
+    if (dlBtn) {
+      if (doc.prelaunchUrl || doc.id === 'libro-chile-en-llamas') {
+        dlBtn.innerText = '📖 Ver Vitrina de Prelanzamiento y 22 Capítulos →';
+        dlBtn.href = doc.prelaunchUrl || 'incendios.html#libro-chile-en-llamas';
+        dlBtn.onclick = null;
+      } else {
+        dlBtn.innerText = '⬇ Solicitar / Descargar PDF';
+        dlBtn.href = '#biblioteca';
+        dlBtn.onclick = (e) => {
+          e.preventDefault();
+          alert(`Ficha técnica: "${doc.titulo}". Para solicitar copias impresas o archivos editables escribe a superacionmodeloforestal@gmail.com`);
+        };
+      }
+    }
+
+    docModal.classList.add('active');
+  };
+
+  window.closeDocModal = function() {
+    if (docModal) docModal.classList.remove('active');
+  };
+
+  document.getElementById('closeDocModalBtn')?.addEventListener('click', window.closeDocModal);
+  docModal?.addEventListener('click', e => {
+    if (e.target === docModal) window.closeDocModal();
+  });
+
+  // Deep-linking por hash (ej. biblioteca.html#libro-chile-en-llamas)
+  function handleBibHash() {
+    const rawHash = (window.location.hash || '').replace(/^#/, '');
+    if (!rawHash) return;
+    const allDocs = getDocumentos();
+    if (allDocs.some(d => d.id === rawHash)) {
+      setTimeout(() => {
+        window.openDocModal(rawHash);
+      }, 120);
+    }
+  }
+  window.addEventListener('hashchange', handleBibHash);
+  setTimeout(handleBibHash, 150);
 
   // ==========================================================================
   // 2. RADIO COMUNITARIA EN VIVO DE CHILE

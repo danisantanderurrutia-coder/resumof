@@ -4,6 +4,110 @@
 
 const initialBlogPosts = [
   {
+    id: 'post-libro-prelanzamiento',
+    cat: 'Campañas',
+    isDraft: false,
+    titulo: 'Prelanzamiento del Libro Colectivo «Chile en Llamas»: 22 capítulos y encuentros en UdeC y Talcahuano',
+    fecha: 'Noviembre, 2026',
+    autor: 'Comité Editorial ReSuMoF (D. Santander, S. Ceballos, R. Rivera, Y. Figueroa)',
+    territorio: 'Concepción (UdeC) / Talcahuano / Centro-Sur',
+    img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
+    resumen: 'Presentamos la arquitectura de 6 módulos y 22 capítulos del libro colectivo de la Red contra los megaincendios agravados por monocultivos forestales, rumbo a sus dos hitos de presentación en el Biobío.',
+    contenido: `
+      <p>La <strong>Red por la Superación del Modelo Forestal</strong> inicia la fase de prelanzamiento de su libro colectivo <strong>«Chile en Llamas: Relatos, evidencias y acciones frente al modelo forestal»</strong>, una obra concebida como herramienta política, de educación ambiental popular y de articulación territorial para las comunidades del centro-sur de Chile.</p>
+      <p>El libro reúne <strong>22 artículos, crónicas e investigaciones</strong> estructurados en <strong>6 módulos temáticos</strong> que ponen en diálogo el rigor científico con la memoria vivida en las cuencas:</p>
+      <ul style="margin-left:20px;margin-bottom:16px;">
+        <li><strong>Módulo I · Dinámicas Ecológicas y Climáticas:</strong> Forzamiento radiativo, carbono negro sobre glaciares andinos, emisión de dioxinas y furanos, hidrofobicidad del suelo y ecología del fuego (Daniel Santander, Claudio Donoso, Roberto Trincado y Matías Reyes).</li>
+        <li><strong>Módulo II · Relatos Territoriales en Terreno:</strong> Crónicas vivenciales desde el Biobío y el Valle del Itata (Nicolás Salazar, Verónica González, Isaura Vega, Francisca Jara Osses, Valeria Becerra y Felipe Mattos).</li>
+        <li><strong>Módulo III · Vulnerabilidad, Solastalgia y Ruralidad:</strong> Secuelas psicosociales y de género post-incendio, paisajes inflamables y contaminación por humo (Verónica González y Marién González-Hidalgo, Robinson Torres y Nicolás Suazo, Javiera Rodríguez Olguín).</li>
+        <li><strong>Módulo IV · Ecología Política e Historia Crítica:</strong> El rol del DL 701, la concentración de la propiedad rural como concentradora del fuego y la des-ordenación territorial en Nahuelbuta (Rodrigo Araneda, Rayén Rivera, Jorge Félez, Lucio Cuenca / OLCA).</li>
+        <li><strong>Módulo V · Transiciones, Restauración y Derechos de la Naturaleza:</strong> La Naturaleza como sujeto de derechos, el Tribunal Internacional por los Derechos de la Naturaleza en el Biobío y la defensa del Cerro Isla y humedales de Talcahuano (Yanny Figueroa Ayala, María Cristina Huerta et al., Bárbara Jerez, Pedro Fernández).</li>
+        <li><strong>Módulo VI · Conexión Internacional:</strong> Espejos territoriales y extractivismo global entre Colombia, California y Chile (Daniela Mendoza y Linda González / CENSAT, Gary Hughes / BiofuelWatch, Sergio Baffoni / EPN).</li>
+      </ul>
+      <h4 style="color:var(--bosque-profundo);margin:18px 0 8px;">📍 Dos Encuentros de Presentación Pública en la Región del Biobío</h4>
+      <p>Como parte de nuestra estrategia comunicacional y territorial, el lanzamiento del libro contará con dos encuentros presenciales abiertos en el Gran Concepción:</p>
+      <ol style="margin-left:20px;margin-bottom:16px;">
+        <li><strong>Encuentro en la Universidad de Concepción (UdeC):</strong> Foro académico-ciudadano centrado en la evidencia climática, ecológica, cartográfica y de políticas públicas frente a los monocultivos.</li>
+        <li><strong>Encuentro Territorial en Talcahuano:</strong> Asamblea y diálogo comunitario enfocado en la interfaz urbano-forestal, la defensa de los humedales y cerros isla, la salud mental comunitaria y los Derechos de la Naturaleza.</li>
+      </ol>
+      <p>Te invitamos a revisar y comentar los <strong>borradores de capítulos abiertos a discusión</strong> en esta misma sección del Blog y a dejarnos tus sugerencias o inscripción para los encuentros en el Biobío.</p>
+    `,
+    comentarios: [
+      {
+        autor: 'Silvana Ceballos',
+        territorio: 'Comité Editorial ReSuMoF',
+        fecha: 'Noviembre, 2026',
+        texto: 'Invitamos a todas las organizaciones del Biobío, Ñuble, Maule y La Araucanía a sumarse a los encuentros en la UdeC y en Talcahuano para hacer de este libro una herramienta viva en cada junta de vecinos.'
+      }
+    ]
+  },
+  {
+    id: 'post-libro-clima',
+    cat: 'Borradores',
+    isDraft: true,
+    titulo: '[BORRADOR CAPÍTULO LIBRO] Ambiente, Clima y riesgo de Incendios en tiempos de Monocultivos Forestales',
+    fecha: 'Noviembre 2026 (Adelanto Módulo I - Libro Chile en Llamas)',
+    autor: 'Daniel Sebastián Santander Urrutia (Geofísico & Permacultor)',
+    territorio: 'Centro-Sur de Chile / Andes Centrales',
+    img: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
+    resumen: 'Adelanto abierto a comentarios del capítulo sobre forzamiento climático de los megaincendios, deposición de carbono negro en glaciares, síntesis de dioxinas/furanos, hidrofobicidad del suelo y diseño hidrológico regenerativo.',
+    contenido: `
+      <p><strong>ADELANTO EN REVISIÓN DEL LIBRO COLECTIVO «CHILE EN LLAMAS» (MÓDULO I)</strong></p>
+      <p>Los megaincendios en paisajes dominados por monocultivos de <em>Pinus radiata</em> y <em>Eucalyptus globulus</em> no son únicamente desastres locales: operan como potentes forzadores del sistema climático regional y fuentes masivas de contaminación ecotoxicológica.</p>
+      <h4 style="color:var(--bosque-profundo);margin:16px 0 8px;">1. Química Atmosférica, Carbono Negro y Criósfera Andina</h4>
+      <p>La combustión masiva inyecta a la tropósfera dióxido de carbono (CO₂), monóxido de carbono (CO), metano (CH₄), compuestos orgánicos volátiles (COV) y óxidos de nitrógeno (NOₓ), alterando el balance radiativo. Además, el hollín o <strong>carbono negro (<em>black carbon</em>)</strong> se transporta hacia la cordillera y se deposita sobre la nieve y los glaciares andinos, reduciendo el albedo superficial y acelerando el derretimiento glaciar en plena crisis hídrica.</p>
+      <h4 style="color:var(--bosque-profundo);margin:16px 0 8px;">2. Contaminantes Orgánicos Persistentes: Dioxinas y Furanos</h4>
+      <p>Un aspecto crítico omitido en los inventarios convencionales es la combustión de biomasa forestal que ha crecido en suelos históricamente expuestos a herbicidas y pesticidas organoclorados. La pirólisis incompleta de tejidos ricos en lignina en presencia de cloro favorece la síntesis <em>de novo</em> de <strong>policlorodibenzodioxinas (PCDD) y policlorodibenzofuranos (PCDF)</strong>, junto con material particulado ultrafino (PM₂.₅ y PM₀.₁) que impacta severamente la salud respiratoria, cardiovascular y microbiológica de las cuencas.</p>
+      <h4 style="color:var(--bosque-profundo);margin:16px 0 8px;">3. Hidrofobicidad del Suelo y Propuestas de Restauración Hidrológica</h4>
+      <p>Las altas temperaturas del fuego en monocultivos volatilizan ceras y resinas que se condensan en los poros del suelo, creando una capa <strong>hidrofóbica (repelente al agua)</strong>. Al llegar las lluvias invernales, el agua no infiltra hacia los acuíferos: escurre superficialmente arrastrando la ceniza y el suelo fértil hacia los ríos. Frente a ello, el capítulo propone cuatro ejes de transición territorial:</p>
+      <ul style="margin-left:20px;margin-bottom:16px;">
+        <li><strong>Rediseño del paisaje y gestión de carga combustible:</strong> Zonificación agroecológica y permacultura a escala de cuenca con franjas heterogéneas que rompan la continuidad horizontal y vertical del combustible.</li>
+        <li><strong>Restauración pasiva y activa (Rewilding ecológico):</strong> Prohibición de replantar especies pirófilas en cabeceras de cuenca y laderas de alta pendiente, priorizando especies nativas resistentes al fuego (peumo, quillay, boldo, maqui, roble).</li>
+        <li><strong>Rehumedecimiento de cuencas:</strong> Cosecha de aguas lluvias, zanjas de infiltración en curvas de nivel, diseño <em>Keyline</em>, bio-diques y protección de vegas y menokos.</li>
+        <li><strong>Superación definitiva del DL 701:</strong> Ordenamiento territorial vinculante con gobernanza comunitaria de cuencas.</li>
+      </ul>
+      <p><em>Deja tus comentarios, observaciones técnicas o experiencias territoriales abajo para enriquecer la edición final de este capítulo.</em></p>
+    `,
+    comentarios: [
+      {
+        autor: 'Yanny Figueroa',
+        territorio: 'Comité Editorial · Biobío',
+        fecha: 'Noviembre, 2026',
+        texto: 'Un aporte científico-técnico de alto nivel que explica con claridad sistémica cómo los megaincendios en monocultivos son motores de retroalimentación climática, emisiones tóxicas y colapso hídrico.'
+      }
+    ]
+  },
+  {
+    id: 'post-libro-territorios',
+    cat: 'Borradores',
+    isDraft: true,
+    titulo: '[BORRADOR CAPÍTULOS LIBRO] Ecología Política, Solastalgia y Defensa Comunitaria: Del Itata a Talcahuano',
+    fecha: 'Noviembre 2026 (Adelanto Módulos II al V - Libro Chile en Llamas)',
+    autor: 'Autores Colectivos ReSuMoF (Araneda, Rivera, Félez, Cuenca, González, Figueroa, Huerta, Fernández y más)',
+    territorio: 'Biobío / Nahuelbuta / Valle del Itata / Talcahuano',
+    img: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80',
+    resumen: 'Síntesis en discusión de los capítulos sobre concentración de la tierra, des-ordenación en Nahuelbuta, salud mental y solastalgia, Tribunal por los Derechos de la Naturaleza y Parque Ecológico en Talcahuano.',
+    contenido: `
+      <p><strong>ADELANTO COLECTIVO EN DISCUSIÓN — MÓDULOS TERRITORIALES DEL LIBRO «CHILE EN LLAMAS»</strong></p>
+      <p>Compartimos con las comunidades los ejes centrales de los capítulos territoriales, históricos y de justicia socioambiental que integran el libro colectivo, actualmente en etapa de edición final:</p>
+      <ol style="margin-left:20px;margin-bottom:16px;">
+        <li><strong>Concentrar la tierra es concentrar el fuego (Rodrigo Araneda & Rayén Rivera):</strong> Desmonta con evidencia empírica los dos grandes mitos de la industria forestal —que las plantaciones surgieron para frenar la erosión y que operan como sumideros climáticos inocuos—, demostrando cómo el subsidio estatal del DL 701 homogenizó el paisaje con especies pirófitas.</li>
+        <li><strong>Des-ordenación territorial y especulación en Nahuelbuta (Jorge Félez & Lucio Cuenca - OLCA):</strong> Cartografía crítica de cómo el monocultivo forestal opera como antesala de la especulación inmobiliaria en el borde costero nahuelbutano y radiografía de las nuevas estrategias de expansión del modelo a 2026.</li>
+        <li><strong>Solastalgia, memoria y relatos desde las cenizas (Verónica González, Marién González-Hidalgo, Nicolás Salazar, Isaura Vega, Francisca Jara):</strong> El dolor psicosocial, corporal y de género ante la pérdida del paisaje vital (<em>solastalgia</em>), la memoria campesina del Valle del Itata y la autoorganización comunitaria como refugio y resistencia política.</li>
+        <li><strong>Derechos de la Naturaleza y defensa de la interfaz en Talcahuano (Yanny Figueroa, María Cristina Huerta et al., Bárbara Jerez, Pedro Fernández):</strong> El hito del Tribunal Internacional por los Derechos de la Naturaleza convocado en el Biobío tras los megaincendios de 2023 y la propuesta comunitaria del <strong>Parque Ecológico en Talcahuano</strong> para resguardar los cerros isla y humedales frente al fuego y la presión industrial.</li>
+      </ol>
+      <p><em>Estos ejes serán el corazón de nuestros encuentros presenciales en la <strong>Universidad de Concepción (UdeC)</strong> y en <strong>Talcahuano</strong>. ¡Comparte tus comentarios y testimonios en el formulario inferior!</em></p>
+    `,
+    comentarios: [
+      {
+        autor: 'Rayén Rivera',
+        territorio: 'Comité Editorial ReSuMoF',
+        fecha: 'Noviembre, 2026',
+        texto: 'La conexión entre concentración de la tierra, pérdida de soberanía hídrica y riesgo en la interfaz urbano-rural demuestra que la prevención real exige transformar el modelo de tenencia y uso del suelo.'
+      }
+    ]
+  },
+  {
     id: 'post-1',
     cat: 'Comunicados',
     isDraft: false,
@@ -174,7 +278,7 @@ const initialBlogPosts = [
   }
 ];
 
-// Gestión de artículos en memoria y localStorage
+// Gestión de artículos en memoria y localStorage (sincronizando nuevos artículos base)
 function getBlogPosts() {
   const local = localStorage.getItem('rf_blog_posts');
   if (local) {
@@ -182,6 +286,14 @@ function getBlogPosts() {
       const parsed = JSON.parse(local);
       if (Array.isArray(parsed) && parsed.length > 0) {
         let changed = false;
+        // Incorporar artículos nuevos del código base (ej. prelanzamiento y borradores del libro) si no existen en localStorage
+        for (let i = initialBlogPosts.length - 1; i >= 0; i--) {
+          const basePost = initialBlogPosts[i];
+          if (!parsed.some(p => p.id === basePost.id)) {
+            parsed.unshift(basePost);
+            changed = true;
+          }
+        }
         parsed.forEach(p => {
           if (p.img && p.img.includes('1511497584788')) {
             p.img = 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80';
@@ -226,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
     blogContainer.innerHTML = filtered.map(post => {
       const commentCount = post.comentarios ? post.comentarios.length : 0;
       return `
-        <article class="post-card ${post.isDraft ? 'draft-post' : ''}">
+        <article class="post-card ${post.isDraft ? 'draft-post' : ''}" id="${post.id}">
           <div class="post-image-wrapper">
             <img src="${post.img}" alt="${post.titulo}" loading="lazy">
             <span class="post-category-tag">${post.cat}</span>
@@ -259,6 +371,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   renderBlog('todos');
+
+  // Deep-linking por hash (ej. blog.html#post-libro-clima o blog.html#borradores)
+  function handleBlogHash() {
+    const rawHash = (window.location.hash || '').replace(/^#/, '');
+    if (!rawHash) return;
+    if (rawHash.toLowerCase() === 'borradores') {
+      const draftPill = document.querySelector('.blog-pill[data-cat="Borradores"]');
+      if (draftPill) draftPill.click();
+      return;
+    }
+    const allPosts = getBlogPosts();
+    if (allPosts.some(p => p.id === rawHash)) {
+      setTimeout(() => {
+        if (typeof window.openArticleModal === 'function') {
+          window.openArticleModal(rawHash);
+        }
+      }, 120);
+    }
+  }
+  window.addEventListener('hashchange', handleBlogHash);
+  setTimeout(handleBlogHash, 150);
 
   // MODAL DETALLADO DE LECTURA Y CAJA DE COMENTARIOS
   window.openArticleModal = function(postId) {
