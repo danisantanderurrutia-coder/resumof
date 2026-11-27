@@ -34,6 +34,20 @@ body {
   display: flex;
 }
 
+/* Override global style.css dark-on-light typography rules inside dark admin theme */
+body p {
+  color: #E2ECE6;
+  max-width: none;
+}
+
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  color: var(--admin-text);
+}
+
+body strong {
+  color: #FFFFFF;
+}
+
 /* Auth Overlay / Login */
 .admin-login-overlay {
   position: fixed;
@@ -577,22 +591,28 @@ body {
 }
 
 .pitch-box {
-  background: rgba(7, 18, 14, 0.72);
-  border: 1px solid rgba(221, 161, 54, 0.32);
+  background: #10221C;
+  border: 1px solid rgba(221, 161, 54, 0.38);
   border-left: 4px solid var(--admin-accent);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 22px 24px;
   margin-bottom: 18px;
-  line-height: 1.68;
-  font-size: 0.94rem;
-  color: #EAE6DF;
+  line-height: 1.6;
+  font-size: 0.92rem;
+  color: #F4F1EA;
+}
+
+.pitch-box p,
+.pitch-box li,
+.pitch-box div {
+  color: #EAF2ED;
 }
 
 .pitch-box h4 {
   font-family: 'Archivo', sans-serif;
-  color: var(--admin-accent-hover);
-  font-size: 1.08rem;
-  margin-bottom: 10px;
+  color: var(--admin-accent-hover) !important;
+  font-size: 1.06rem;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -601,14 +621,146 @@ body {
 }
 
 .pitch-quote {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  color: #FFF;
-  background: rgba(194, 75, 42, 0.16);
-  border-left: 3px solid var(--admin-terracota);
-  padding: 12px 16px;
-  border-radius: 6px;
-  margin: 12px 0;
+  color: #FFFFFF !important;
+  background: linear-gradient(90deg, rgba(194, 75, 42, 0.28) 0%, rgba(221, 161, 54, 0.12) 100%);
+  border: 1px solid rgba(221, 161, 54, 0.35);
+  border-left: 4px solid var(--admin-terracota);
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+
+/* Visual Pitch Deck Cards */
+.pitch-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.pitch-step-pill {
+  background: linear-gradient(145deg, #162D25 0%, #0E1D17 100%);
+  border: 1px solid rgba(221, 161, 54, 0.35);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pitch-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--admin-accent);
+  color: #0C1A15;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pitch-step-body strong {
+  display: block;
+  color: var(--admin-accent-hover);
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.pitch-step-body span {
+  display: block;
+  color: #D8E6DF;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.pitch-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+
+.pitch-pillar-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  border-radius: 10px;
+  padding: 16px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pitch-pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--admin-accent);
+  background: rgba(221, 161, 54, 0.07);
+}
+
+.pitch-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pitch-pillar-icon {
+  font-size: 1.45rem;
+}
+
+.pitch-pillar-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(221, 161, 54, 0.18);
+  color: var(--admin-accent-hover);
+  text-transform: uppercase;
+}
+
+.pitch-pillar-card h5 {
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.pitch-pillar-card p {
+  font-size: 0.82rem !important;
+  color: #D5E3DC !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+
+.whatsapp-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.whatsapp-chip {
+  background: rgba(56, 161, 105, 0.12);
+  border: 1px solid rgba(104, 211, 145, 0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #EAF7F0;
+  line-height: 1.4;
+}
+
+.whatsapp-chip strong {
+  color: #89F4B3;
+  display: block;
+  margin-bottom: 2px;
 }
 
 .strategy-grid-2 {

@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Estilos -->
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/admin.css">
+<link rel="stylesheet" href="../css/style.css?v=20261127b">
+<link rel="stylesheet" href="../css/admin.css?v=20261127b">
 </head>
 <body>
 
@@ -512,79 +512,174 @@
         </button>
       </div>
 
-      <!-- SUB-VISTA 1: PITCH PARA PRESENTAR LA ESTRATEGIA AL GRUPO -->
+      <!-- SUB-VISTA 1: PITCH VISUAL PARA PRESENTAR LA ESTRATEGIA AL GRUPO -->
       <div class="strategy-subpane active" id="subpane-pitch">
         <div class="admin-card">
           <div class="admin-card-header">
             <div>
-              <h3>🎙️ Pitch de Presentación para la Asamblea / Comité Editorial y Autoras/es</h3>
-              <p style="font-size:0.82rem;color:var(--admin-text-muted);margin-top:2px;">
-                Discurso estructurado (3 a 4 minutos) listo para presentar en reunión por Zoom/presencial, más versión corta para enviar al grupo de WhatsApp o correo de la Red.
+              <h3>🎙️ Pitch Visual al Grupo: De Libro a Campaña Viva (3 Minutos)</h3>
+              <p style="font-size:0.84rem;color:var(--admin-text-muted);margin-top:2px;">
+                Esquema visual directo para proyectar en reunión o enviar por WhatsApp en un clic.
               </p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-admin btn-admin-primary" onclick="copyStrategyText('pitchCompleto')">
-                📋 Copiar Pitch de Reunión (3 min)
+                📋 Copiar Pitch Reunión
               </button>
               <button type="button" class="btn-admin btn-admin-outline" onclick="copyStrategyText('pitchWhatsapp')">
-                💬 Copiar Resumen para WhatsApp
+                💬 Copiar Pitch WhatsApp
               </button>
             </div>
           </div>
 
+          <!-- PITCH VISUAL: 3 TIEMPOS + 6 TARJETAS -->
           <div class="pitch-box" id="pitchCompleto">
             <h4>
-              <span>🔥 GUION DE PITCH ORAL PARA EL GRUPO (3-4 MINUTOS)</span>
-              <span class="mod-badge mod-badge-approved">LISTO PARA EXPONER</span>
+              <span>🔥 ESTRUCTURA DEL PITCH EN 3 TIEMPOS + 6 PILARES DE BALANCE</span>
+              <span class="mod-badge mod-badge-approved">MODO PRESENTACIÓN</span>
             </h4>
-            <p>
-              <strong>1. El Punto de Inflexión (De manuscrito a herramienta viva):</strong><br>
-              «Compañeras, compañeros y autoras/es: con 22 capítulos distribuidos en 6 módulos —que van desde la física atmosférica del fuego, el carbono negro y las dioxinas, pasando por los relatos desgarradores del Biobío e Itata, la solastalgia, la concentración de la tierra del DL 701, los Derechos de la Naturaleza en Talcahuano, hasta los espejos de Colombia y California—, <em>"Chile en Llamas"</em> ya no es solo un libro. Si lo lanzamos como un libro académico tradicional que se presenta un día y se guarda en un estante, habremos desaprovechado nuestra mayor fuerza política en plena antesala del verano.»
-            </p>
-            <div class="pitch-quote">
-              «Nuestra propuesta es transformar el libro en una campaña permanente de defensa territorial, formación vecinal e incidencia legislativa en tres tiempos: Prelanzamiento Abierto, Golpe Bifocal en el Biobío y Protocolo de Respuesta Rápida cuando estallen los incendios.»
+
+            <!-- Barra de los 3 Tiempos del Pitch -->
+            <div class="pitch-steps-bar">
+              <div class="pitch-step-pill">
+                <div class="pitch-step-num">1</div>
+                <div class="pitch-step-body">
+                  <strong>El Giro Político</strong>
+                  <span>22 capítulos y 6 módulos no son para un estante: son nuestra herramienta de defensa territorial para este verano.</span>
+                </div>
+              </div>
+
+              <div class="pitch-step-pill">
+                <div class="pitch-step-num">2</div>
+                <div class="pitch-step-body">
+                  <strong>Tenaza en 3 Fases</strong>
+                  <span>Prelanzamiento participativo web (Nov-Dic) → Doble golpe en Biobío UdeC + Talcahuano → Incidencia en autoridades.</span>
+                </div>
+              </div>
+
+              <div class="pitch-step-pill">
+                <div class="pitch-step-num">3</div>
+                <div class="pitch-step-body">
+                  <strong>Modo Alerta Roja</strong>
+                  <span>Cuando haya incendios: cero oportunismo, primero refugio y salud ante humo, luego ciencia en caliente y no replantación.</span>
+                </div>
+              </div>
             </div>
-            <p>
-              <strong>2. Cómo lograremos el balance sin desgastarnos (La Matriz de 6 Frentes):</strong><br>
-              • <strong>La Web como motor participativo (Ya activo):</strong> En vez de esperar pasivamente a que el libro salga de imprenta, ya subimos la vitrina de prelanzamiento en la web de la Red y abrimos borradores en el Blog para que juntas de vecinos, brigadistas y lectores comenten y aporten datos de sus cuencas antes del cierre editorial del 15 de diciembre.<br>
-              • <strong>Foco Biobío en dos espejos (Academia + Territorio):</strong> No haremos un lanzamiento único elitista. Haremos una tenaza en el Gran Concepción: el <strong>Encuentro 01 en la Universidad de Concepción (UdeC)</strong> para disputar la hegemonía científica y climática con datos duros ante estudiantes, investigadores y prensa regional; y el <strong>Encuentro 02 en Talcahuano</strong> junto a las organizaciones de base, conectando el Parque Ecológico, el Cerro Isla, los humedales, el Tribunal de Derechos de la Naturaleza y la autodefensa comunitaria.<br>
-              • <strong>Alianza Radial y Sonoridad Campesina:</strong> Sabemos que en las zonas rurales del Maule, Ñuble, Biobío y Wallmapu la radio manda. Convertiremos los relatos del Módulo II y III en cápsulas radiales de 90 segundos leídas por sus propios autores para rotar en Radio Kurruf, Radio JGM, Ritoque, Kambio, Resumen TV y radios locales de Santa Juana, Tomé, Itata y Arauco, combinadas con vocerías duales (1 científico/a + 1 vocero/a territorial) en matinales regionales como Radio Biobío.<br>
-              • <strong>Webinars Internacionales y Círculos de Lectura con Autores:</strong> Antes y después de los eventos presenciales, activaremos 3 webinars temáticos que conecten a nuestros autores internacionales (Gary Hughes desde California, Sergio Baffoni y CENSAT Colombia) con los territorios locales, seguidos de "Círculos del Fuego y el Agua": encuentros íntimos con autores en sedes de APR, bibliotecas municipales y escuelas rurales.<br>
-              • <strong>Afiches Callejeros con QR de Acción Directa:</strong> Pegaremos afiches en terminales de buses rurales, postas, ferias y campus donde el código QR no solo invite a leer el libro gratis, sino a <em>escuchar un capítulo camino a casa</em> y a <em>denunciar en el Mapa Interactivo los predios forestales sin cortafuegos</em>.<br>
-              • <strong>Emplazamiento a Autoridades con Minuta Legislativa:</strong> No iremos a sacarnos fotos protocolares. A cada alcalde de comuna interfaz, GORE Biobío, CONAF/SENAPRED y comisiones del Congreso le entregaremos el libro anexado a una Minuta Ejecutiva de 2 páginas exigiendo compromiso público con la ley de <strong>"1.000 Metros de Vida"</strong>, la Moratoria Forestal y la Responsabilidad Civil Objetiva.
-            </p>
-            <p style="margin-top:10px;">
-              <strong>3. El Enmarque ante la Emergencia («¿Qué haremos cuando haya incendios?»):</strong><br>
-              «Cuando este verano se declare la primera Alerta Roja, la industria forestal y el discurso oficial intentarán repetir que todo es culpa del cambio climático abstracto o de pirómanos aislados. Ese día nuestro libro entra en <strong>Modo Contingencia</strong>: sin instrumentalizar el dolor y poniendo primero la solidaridad y el refugio comunitario, nuestros 22 autores serán la fuente técnica y humana para explicar en prensa y redes por qué el monocultivo continuo convierte un foco en una tormenta de fuego a 12 km/h, cómo protegerse del humo tóxico y por qué debe prohibirse por ley replantar pino y eucalipto sobre las cenizas.»
-            </p>
-            <p style="margin-top:10px;color:var(--admin-accent-hover);font-weight:600;">
-              👉 Propuesta de acuerdo hoy: Aprobar esta hoja de ruta en 3 fases, distribuir las vocerías por módulo y activar desde hoy la difusión de los borradores abiertos y la producción de los encuentros en UdeC y Talcahuano.
-            </p>
+
+            <div class="pitch-quote">
+              «El clima pone la chispa, pero el monocultivo continuo pone la bomba: convirtamos "Chile en Llamas" en la voz científica y comunitaria que exija los 1.000 Metros de Vida.»
+            </div>
+
+            <!-- Grilla Visual de los 6 Frentes del Balance Comunicacional -->
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--admin-accent-hover);letter-spacing:0.06em;text-transform:uppercase;margin-top:16px;">
+              ⚡ LOS 6 FRENTES DEL BALANCE COMUNICACIONAL (REPARTO DE COMISIONES)
+            </div>
+
+            <div class="pitch-pillars-grid">
+              <div class="pitch-pillar-card">
+                <div class="pitch-pillar-top">
+                  <span class="pitch-pillar-icon">🌐</span>
+                  <span class="pitch-pillar-tag">1. Web & Blog</span>
+                </div>
+                <h5>Edición Abierta + Embudo</h5>
+                <p>Borradores abiertos a comentarios vecinales hasta el 15 dic. Cada post lleva a firmar las 5 leyes y denunciar en el Mapa.</p>
+              </div>
+
+              <div class="pitch-pillar-card">
+                <div class="pitch-pillar-top">
+                  <span class="pitch-pillar-icon">🏛️</span>
+                  <span class="pitch-pillar-tag">2. Biobío Presencial</span>
+                </div>
+                <h5>UdeC + Talcahuano</h5>
+                <p><strong>UdeC:</strong> Foro científico-climático (dioxinas, agua, DL 701). <strong>Talcahuano:</strong> Cerro Isla, humedales y Tribunal DD.NN.</p>
+              </div>
+
+              <div class="pitch-pillar-card">
+                <div class="pitch-pillar-top">
+                  <span class="pitch-pillar-icon">📻</span>
+                  <span class="pitch-pillar-tag">3. Radios (35%)</span>
+                </div>
+                <h5>Cápsulas + Dupla Vocal</h5>
+                <p>10 cápsulas de 90s leídas por autores (Kurruf, JGM, Ritoque, rurales) + Dupla (1 científico + 1 territorial) en Radio Biobío.</p>
+              </div>
+
+              <div class="pitch-pillar-card">
+                <div class="pitch-pillar-top">
+                  <span class="pitch-pillar-icon">💻</span>
+                  <span class="pitch-pillar-tag">4. Webinars & Comunas</span>
+                </div>
+                <h5>3 Foros + Círculos APR</h5>
+                <p>3 webinars con autores de California, Colombia y EPN + "Círculos del Fuego y Agua" íntimos con autores en sedes vecinales.</p>
+              </div>
+
+              <div class="pitch-pillar-card">
+                <div class="pitch-pillar-top">
+                  <span class="pitch-pillar-icon">🪧</span>
+                  <span class="pitch-pillar-tag">5. Afiches Callejeros</span>
+                </div>
+                <h5>QR de Triple Acción</h5>
+                <p>En terminales rurales, postas y campus. El QR permite: 1) Leer gratis, 2) Escuchar relatos en audio, 3) Denunciar predio sin cortafuego.</p>
+              </div>
+
+              <div class="pitch-pillar-card">
+                <div class="pitch-pillar-top">
+                  <span class="pitch-pillar-icon">⚖️</span>
+                  <span class="pitch-pillar-tag">6. Autoridades</span>
+                </div>
+                <h5>Entrega con Emplazamiento</h5>
+                <p>Libro + Minuta "1.000 Metros de Vida" por Ley del Lobby a alcaldes de interfaz, GORE Biobío, CONAF/SENAPRED y Congreso.</p>
+              </div>
+            </div>
+
+            <div style="background:rgba(221,161,54,0.14);border:1px solid rgba(221,161,54,0.4);border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <span style="color:#FFF;font-weight:700;font-size:0.9rem;">
+                👉 Acuerdo propuesto hoy: Aprobar los 6 frentes y asignar 1 coordinador/a por tarjeta.
+              </span>
+              <button type="button" class="btn-admin btn-admin-primary" style="font-size:0.78rem;padding:6px 12px;" onclick="switchStrategySubtab('checklist')">
+                Ir al Checklist Operativo →
+              </button>
+            </div>
           </div>
 
-          <!-- Versión Corta para WhatsApp / Telegram -->
-          <div class="pitch-box" id="pitchWhatsapp" style="border-left-color:var(--admin-green);background:rgba(15,34,26,0.75);">
+          <!-- RESUMEN VISUAL COMPACTO PARA WHATSAPP -->
+          <div class="pitch-box" id="pitchWhatsapp" style="border-left-color:var(--admin-green);background:#0F231B;">
             <h4>
-              <span>💬 MENSAJE LISTO PARA PEGAR EN EL WHATSAPP DEL GRUPO / COMITÉ</span>
-              <span class="mod-badge" style="background:rgba(56,161,105,0.2);color:#89F4B3;">FORMATO WHATSAPP</span>
+              <span>💬 TARJETA RÁPIDA PARA WHATSAPP / TELEGRAM (COPIAR EN 1 CLIC)</span>
+              <span class="mod-badge" style="background:rgba(56,161,105,0.2);color:#89F4B3;">RESUMEN EJECUTIVO</span>
             </h4>
-            <p style="font-family:'IBM Plex Sans',sans-serif;white-space:pre-line;font-size:0.88rem;color:#E2ECE6;">🔥📖 *PROPUESTA DE ESTRATEGIA COMUNICACIONAL 360°: LIBRO «CHILE EN LLAMAS»*
-
-Compañeras y compañeros: ya dejamos implementada en la web de la Red la vitrina de prelanzamiento de *«Chile en Llamas»* (6 módulos, 22 capítulos) y armamos en el Panel Administrador nuestra propuesta de Estrategia Comunicacional General para que el libro sea una verdadera herramienta política este verano.
-
-Les resumo los *7 pilares del balance comunicacional* que proponemos activar:
-
-1️⃣ *Prelanzamiento Participativo en la Web (Nov-Dic):* Publicamos adelantos como borradores abiertos a comentarios vecinales en el Blog de la Red para sumar voces territoriales antes del cierre editorial (15 dic).
-2️⃣ *Doble Hito Presencial en Biobío:*
-   • *UdeC (Concepción):* Foro Académico-Ciudadano (evidencia científica, clima, dioxinas, hidrología, DL 701 y Nahuelbuta).
-   • *Talcahuano:* Encuentro Territorial Comunitario (interfaz urbano-forestal, Parque Ecológico Cerro Isla y humedales, Tribunal Derechos de la Naturaleza y solastalgia).
-3️⃣ *Ofensiva Radial (Comunitaria + Regional):* Cápsulas de 90 seg grabadas por lxs propixs autorxs para Radio Kurruf, JGM, Ritoque, Kambio, Resumen TV y radios rurales, más duplas de vocería (1 científico/a + 1 dirigenta/e territorial) para matinales como Radio Biobío.
-4️⃣ *Webinars con Autores Internacionales + Círculos de Lectura:* 3 foros online conectando Colombia (CENSAT), California (Gary Hughes) y EPN (Sergio Baffoni) con nuestras cuencas, y encuentros íntimos con autores en sedes de APR y comunas.
-5️⃣ *Afiches Callejeros con QR Triple Acción:* Para terminales rurales, postas, campus y ferias. El QR lleva a: leer/descargar el libro, escuchar los relatos en audio y denunciar predios sin cortafuegos en el Mapa de Conflictos.
-6️⃣ *Incidencia y Entrega a Autoridades:* Entrega física del libro + Minuta Legislativa ("1.000 Metros de Vida" y Responsabilidad Civil) a alcaldías de comunas interfaz, GORE Biobío, CONAF/SENAPRED y Congreso, exigiendo pronunciamiento público.
-7️⃣ *Protocolo "¿Qué pasa cuando estallen incendios?":* Kit de respuesta rápida para desmontar el mito del "accidente climático", priorizar el cuidado comunitario y posicionar a nuestrxs autorxs como fuente experta sobre carga combustible, humo tóxico y moratoria a la replantación en zonas quemadas.
-
-¿Les parece que revisemos y asignemos comisiones por cada uno de estos puntos en nuestra próxima reunión?</p>
+            <p style="font-size:0.88rem;color:#EAF7F0;margin-bottom:10px;">
+              🔥📖 <strong>ESTRATEGIA COMUNICACIONAL 360°: LIBRO «CHILE EN LLAMAS» (22 Capítulos · 6 Módulos)</strong> — Propuesta de 7 acciones para aprobar en reunión:
+            </p>
+            <div class="whatsapp-chips-grid">
+              <div class="whatsapp-chip">
+                <strong>1️⃣ Web Participativa (Hoy)</strong>
+                Vitrina activa + capítulos en borrador abiertos a comentarios vecinales hasta el 15 dic.
+              </div>
+              <div class="whatsapp-chip">
+                <strong>2️⃣ Doble Hito Biobío</strong>
+                • <em>UdeC:</em> Foro Científico-Climático.<br>• <em>Talcahuano:</em> Cerro Isla, Humedales y Tribunal DD.NN.
+              </div>
+              <div class="whatsapp-chip">
+                <strong>3️⃣ Ofensiva Radial</strong>
+                10 cápsulas de 90s (Kurruf, JGM, Ritoque, rurales) + Dupla (científico + territorial) en matinales.
+              </div>
+              <div class="whatsapp-chip">
+                <strong>4️⃣ Webinars + Círculos APR</strong>
+                3 foros online (California, Colombia, EPN) y lecturas con autores en sedes vecinales.
+              </div>
+              <div class="whatsapp-chip">
+                <strong>5️⃣ Afiches QR Triple Acción</strong>
+                En terminales y postas: QR para leer libro, escuchar audio o denunciar predios riesgosos.
+              </div>
+              <div class="whatsapp-chip">
+                <strong>6️⃣ Entrega a Autoridades</strong>
+                Libro + Minuta "1.000 Metros de Vida" por Ley del Lobby a alcaldes, GORE, CONAF y Congreso.
+              </div>
+              <div class="whatsapp-chip" style="grid-column:1 / -1;border-color:rgba(255,168,168,0.45);background:rgba(194,75,42,0.18);">
+                <strong style="color:#FFA8A8;">7️⃣ Protocolo «¿Qué pasa cuando estallen incendios?»</strong>
+                24h: Refugio comunitario y guía ante humo/dioxinas (cero oportunismo) → 48h: Vocería científica en prensa sobre monocultivo continuo → Post-fuego: Solastalgia, Tribunal DD.NN. y No Replantación.
+              </div>
+            </div>
           </div>
         </div>
       </div>
